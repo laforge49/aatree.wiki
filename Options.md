@@ -1,4 +1,4 @@
-The optional parameter, opts, can be specified when creating a data structure or loading it and is used to govern a number of different behaviors. Note that the opts is NOT serialized, so generally the same opts map should be specified for both creation and loading.
+The optional parameter, opts, can be specified when creating a lazy data structure or loading it and is used to govern a number of different behaviors. Note that the opts is NOT serialized, so generally the same opts map should be specified for both creation and loading.
 
 #### :comparator
 
@@ -8,3 +8,10 @@ Sorted structures are, by default, sorted in native order using clojure.lang.RT/
 
 Serialization and deserialization are controlled by a registry of factories. The default registry is aatree.lazy-nodes.default-factory-registry. This can be overridden with an aatree.lazy-nodes.factory-registry passed in theopts map with the :factory-registry key. This is an advanced feature requiring a good understanding of aatree-lazy-nodes.
 
+#### :readers
+
+Use the :readers key to specify a map of tag symbols to data-reader functions to be considered before default-data-readers. When not supplied, only the default-data-readers will be used. This is used when deserializing the contents of a lazy data structure.
+
+#### :default 
+
+Use the :default key to specify a function of two args that will, if present and no reader is found for a tag, be called with the tag and the value. This is used when deserializing the contents of a lazy data structure.
