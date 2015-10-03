@@ -3,6 +3,6 @@
 A basic map is an [[AAMap]] with the simplest configuration--lazy desequencing and resequencing operations are not supported.
 
 The following are defined in [aatree.core](https://github.com/laforge49/aatree/blob/master/src/aatree/core.clj):
-  - emptyAAMap
-  - (create-aamap)
-  - (create-aamap [[opts|Options]])
+  - emptyAAMap - An immutable empty AAMap.
+  - (create-aamap) - Returns emptyAAMap.
+  - (create-aamap [[opts|Options]]) - Returns an immutable empty AAMap. The opts map may contain a comparator to control the order of the entries.
