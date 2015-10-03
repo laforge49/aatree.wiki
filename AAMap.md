@@ -1,6 +1,7 @@
 [[API]]
 
 aatree.AAMap is fully compatible with [clojure.core/sorted-map](https://clojuredocs.org/clojure.core/sorted-map).
+But as it implements the Indexed interface, it supports the [nth](https://clojuredocs.org/clojure.core/nth) method for accessing content by position.
 
 Depending on how it is configured, an AAMap can be either a [[Basic Map]] or a [[Lazy Map]].
 
