@@ -1,1 +1,1 @@
-CountedSequence
+[[CountedSequence]]
