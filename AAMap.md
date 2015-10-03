@@ -12,3 +12,5 @@ implements [clojure.lang.IObj
                 clojure.lang.Counted
                 clojure.lang.Indexed
                 aatree.nodes.INoded]
+
+[source](https://github.com/laforge49/aatree/blob/master/src/aatree/AAMap.clj)
