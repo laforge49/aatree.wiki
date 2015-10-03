@@ -1,5 +1,5 @@
-[[AAMap]]
+[[AAMap]] - [[Basic Map]], [[Lazy Map]]
 
-[[AAVector]]
+[[AAVector]] - [[Basic Vector]], [[Lazy Vector]]
 
 [[CountedSequence]]
