@@ -6,3 +6,5 @@ The following are defined in [aatree.core](https://github.com/laforge49/aatree/b
   - emptyAAVector - An immutable empty AAVector.
   - (create-aavector) - Returns emptyAAVector.
   - (create-aavector [[opts|Options]]) - Returns an immutable empty AAVector. (There are currently no options which apply to lazy vectors.)
+  - (addn aavector ndx val) - Returns an aavector with the additional value. (The count has been increased by 1.)
+  - (dropn aavector ndx) - Returns an aavector without the value at the given index. (The count has been decreased by 1.)
