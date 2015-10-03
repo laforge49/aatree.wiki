@@ -1,3 +1,14 @@
 [[API]]
 
 aatree.AAMap is fully compatible with [clojure.core/sorted-map](https://clojuredocs.org/clojure.core/sorted-map).
+
+Depending on how it is configured, an AAMap can be either a [[Basic Map]] or a [[Lazy Map]].
+
+extends clojure.lang.APersistentMap
+
+implements [clojure.lang.IObj
+                clojure.lang.Reversible
+                clojure.lang.Sorted
+                clojure.lang.Counted
+                clojure.lang.Indexed
+                aatree.nodes.INoded]
