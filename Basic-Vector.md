@@ -8,3 +8,20 @@ The following are defined in [aatree.core](https://github.com/laforge49/aatree/b
   - (create-aavector [[opts|Options]]) - Returns an immutable empty AAVector. (There are currently no options which apply to basic vectors.)
   - (addn basic-vector ndx val) - Returns a basic vector with the additional value. (The count has been increased by 1.)
   - (dropn basic-vector ndx) - Returns a basic vector without the value at the given index. (The count has been decreased by 1.)
+
+#### example
+
+(ns aatree.basic-vector-examples
+  (:require [aatree.core :refer :all]))
+
+(def bv1 (conj emptyAAVector 1 2 3))
+(println bv1); -> [1 2 3]
+
+(def bv2 (addn bv1 0 0))
+(println bv2); -> [0 1 2 3]
+
+(def bv3 (addn bv2 3 20))
+(println bv3); -> [0 1 2 20 3]
+
+(def bv4 (dropn bv3 1))
+(println bv4); -> [0 2 20 3]
