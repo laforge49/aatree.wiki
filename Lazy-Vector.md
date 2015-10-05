@@ -11,3 +11,24 @@ The following are defined in [aatree.core](https://github.com/laforge49/aatree/b
   - (lazy-byte-length lazy-vector) - Returns the number of bytes needed to hold the serialize vector.
   - (lazy-write lazy-vector ByteBuffer) - Serializes the vector into the byte buffer. Entries are serialized only when their serialized form has not been retained.
   - (load-aavector ByteBuffer) - Returns a lazy vector with an internal reference to the byte buffer. Deserialization will be performed lazily, as needed.
+
+#### [Examples](https://github.com/laforge49/aatree/blob/master/test/aatree/lazy_vector_examples.clj)
+```
+(ns aatree.lazy-vector-examples
+  (:require [aatree.core :refer :all])
+  (:import (java.nio ByteBuffer)))
+
+(println (lazy-byte-length emptyLazyAAVector))
+
+(def lv1 (conj emptyLazyAAVector 1 2 3)); -> 1
+(println lv1); -> [1 2 3]
+
+(def lv1-len (lazy-byte-length lv1))
+(println lv1-len); -> 61
+
+(def bb (ByteBuffer/allocate lv1-len))
+(lazy-write lv1 bb)
+(.flip bb)
+(def lv2 (load-aavector bb))
+(println lv2); -> [1 2 3]
+```
