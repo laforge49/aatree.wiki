@@ -9,7 +9,7 @@ The following are defined in [aatree.core](https://github.com/laforge49/aatree/b
   - (addn basic-vector ndx val) - Returns a basic vector with the additional value. (The count has been increased by 1.)
   - (dropn basic-vector ndx) - Returns a basic vector without the value at the given index. (The count has been decreased by 1.)
 
-#### [examples](https://github.com/laforge49/aatree/blob/master/test/aatree/basic_vector_examples.clj)
+#### [Examples](https://github.com/laforge49/aatree/blob/master/test/aatree/basic_vector_examples.clj)
 ```
 (ns aatree.basic-vector-examples
   (:require [aatree.core :refer :all]))
