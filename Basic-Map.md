@@ -8,3 +8,12 @@ The following are defined in [aatree.core](https://github.com/laforge49/aatree/b
   - (create-aamap [[opts|Options]]) - Returns an immutable empty AAMap. The opts map may contain a comparator to control the order of the entries.
 
 #### [Examples](https://github.com/laforge49/aatree/blob/master/test/aatree/basic_map_examples.clj)
+```
+(ns aatree.basic-map-examples
+  (:require [aatree.core :refer :all]))
+
+(def bm1 (conj emptyAAMap {:dog "Jack" :cat "Sammy" :rabbit "Henry"}))
+(println bm1); -> {:cat Sammy, :dog Jack, :rabbit Henry}
+
+(println (nth bm1 1)); [:dog Jack]
+```
