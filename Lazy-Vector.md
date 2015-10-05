@@ -18,9 +18,9 @@ The following are defined in [aatree.core](https://github.com/laforge49/aatree/b
   (:require [aatree.core :refer :all])
   (:import (java.nio ByteBuffer)))
 
-(println (lazy-byte-length emptyLazyAAVector))
+(println (lazy-byte-length emptyLazyAAVector)); -> 1
 
-(def lv1 (conj emptyLazyAAVector 1 2 3)); -> 1
+(def lv1 (conj emptyLazyAAVector 1 2 3))
 (println lv1); -> [1 2 3]
 
 (def lv1-len (lazy-byte-length lv1))
