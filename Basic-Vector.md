@@ -25,4 +25,12 @@ The following are defined in [aatree.core](https://github.com/laforge49/aatree/b
 
 (def bv4 (dropn bv3 1))
 (println bv4); -> [0 2 20 3]
+
+(def s1 (seq bv4))
+(println s1); -> (0 2 20 3)
+(println (count s1)); -> 4
+
+(def s2 (next s1))
+(println s2); -> (2 20 3)
+(println (count s2)); -> 3
 ```
