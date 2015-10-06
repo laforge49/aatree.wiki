@@ -36,5 +36,5 @@ The following are defined in [aatree.core](https://github.com/laforge49/aatree/b
 (println s2); -> (2 20 3)
 (println (count s2)); -> 3
 
-(println (reverse bv4)); -> (3 20 2 0)
+(println (rseq bv4)); -> (3 20 2 0)
 ```
