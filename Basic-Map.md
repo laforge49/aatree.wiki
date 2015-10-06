@@ -12,6 +12,8 @@ The following are defined in [aatree.core](https://github.com/laforge49/aatree/b
 (ns aatree.basic-map-examples
   (:require [aatree.core :refer :all]))
 
+(set! *warn-on-reflection* true)
+
 (def bm1 (conj emptyAAMap {:dog "Jack" :cat "Sammy" :rabbit "Henry"}))
 (println bm1); -> {:cat Sammy, :dog Jack, :rabbit Henry}
 
