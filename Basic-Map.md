@@ -19,5 +19,5 @@ The following are defined in [aatree.core](https://github.com/laforge49/aatree/b
 
 (println (nth bm1 1)); [:dog Jack]
 
-(println (reverse bm1)); -> ([:rabbit Henry] [:dog Jack] [:cat Sammy])
+(println (rseq bm1)); -> ([:rabbit Henry] [:dog Jack] [:cat Sammy])
 ```
