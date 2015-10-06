@@ -14,6 +14,8 @@ The following are defined in [aatree.core](https://github.com/laforge49/aatree/b
 (ns aatree.basic-vector-examples
   (:require [aatree.core :refer :all]))
 
+(set! *warn-on-reflection* true)
+
 (def bv1 (conj emptyAAVector 1 2 3))
 (println bv1); -> [1 2 3]
 
