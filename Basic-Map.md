@@ -18,4 +18,6 @@ The following are defined in [aatree.core](https://github.com/laforge49/aatree/b
 (println bm1); -> {:cat Sammy, :dog Jack, :rabbit Henry}
 
 (println (nth bm1 1)); [:dog Jack]
+
+(println (reverse bm1)); -> ([:rabbit Henry] [:dog Jack] [:cat Sammy])
 ```
