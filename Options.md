@@ -6,14 +6,20 @@ The optional parameter, opts, can be specified when creating a lazy data structu
 
 Sorted structures are, by default, sorted in native order using clojure.lang.RT/DEFAULT_COMPARATOR. This can be overridden with a java.util.Comparator passed in the opts map with the :comparator key. The effect is similar to the comparator parameter when calling [sorted-map-by](https://clojuredocs.org/clojure.core/sorted-map-by).
 
+Only one comparator can be specified, even when structures like AAMap are nested within other structures.
+
 #### :factory-registry
 
 Serialization and deserialization are controlled by a registry of factories. The default registry is aatree.lazy-nodes.default-factory-registry. This can be overridden with an aatree.lazy-nodes.factory-registry passed in theopts map with the :factory-registry key. This is an advanced feature requiring a good understanding of aatree-lazy-nodes.
 
 #### :readers
 
-Use the :readers key to specify a map of tag symbols to data-reader functions to be considered before default-data-readers. When not supplied, only the default-data-readers will be used. This is used when deserializing the contents of a lazy data structure.
+Use the :readers key to specify a map of tag symbols to data-reader functions to be considered before default-data-readers. When not supplied, only the default-data-readers will be used. This is used when deserializing the contents of a lazy data structure. (A [read-string](https://clojuredocs.org/clojure.core/read-string) option.)
 
 #### :default 
 
-Use the :default key to specify a function of two args that will, if present and no reader is found for a tag, be called with the tag and the value. This is used when deserializing the contents of a lazy data structure.
+Use the :default key to specify a function of two args that will, if present and no reader is found for a tag, be called with the tag and the value. This is used when deserializing the contents of a lazy data structure. (A [read-string](https://clojuredocs.org/clojure.core/read-string) option.)
+
+#### :aacontext
+
+Used internally to provide serialization / deserialization logic specific to structures like AAVector and AAMap. (New in 0.3.2.)
