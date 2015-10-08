@@ -51,4 +51,8 @@ The following are defined in [aatree.core](https://github.com/laforge49/aatree/b
 (def lv5 (lv4 0))
 (println lv5); -> [1 2 3]
 (println (class lv5)); -> aatree.AAVector
+
+(def lm1 (conj emptyLazyAAMap {:dog "Jack" :cat "Sammy" :rabbit "Henry"}))
+(def lv6 (conj lv4 lm1))
+(println lv6); -> [[1 2 3] {:cat Sammy, :dog Jack, :rabbit Henry}]
 ```
