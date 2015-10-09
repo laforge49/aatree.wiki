@@ -49,8 +49,8 @@ The following are defined in [aatree.core](https://github.com/laforge49/aatree/b
 
 (def lm5 (conj emptyLazyAAMap {"b" :bandana "h" :hat}))
 (def lm6 (conj lm4 [:map lm5]))
-(println lm6)
-; -> {:cat Sammy, :dog Jack, :list [1 2 3], :map {b :bandana, h :hat}, :rabbit Henry}
+(println lm6); -> {:cat Sammy, :dog Jack, :list [1 2 3], :map {b :bandana, h :hat},
+             ;     :rabbit Henry}
 
 (def lm6-len (lazy-byte-length lm6))
 (println lm6-len); -> 343
@@ -59,6 +59,6 @@ The following are defined in [aatree.core](https://github.com/laforge49/aatree/b
 (lazy-write lm6 bb)
 (.flip bb)
 (def lm7 (load-aamap bb))
-(println lm7)
-; -> {:cat Sammy, :dog Jack, :list [1 2 3], :map {b :bandana, h :hat}, :rabbit Henry}
+(println lm7); -> {:cat Sammy, :dog Jack, :list [1 2 3], :map {b :bandana, h :hat},
+             ;     :rabbit Henry}
 ```
