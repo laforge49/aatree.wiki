@@ -73,7 +73,8 @@ The following are defined in [aatree.core](https://github.com/laforge49/aatree/b
 
 (def ls1 (conj emptyLazyAASet :dog :cat :rabbit))
 (def lv8 (conj lv7 ls1))
-(println lv8); -> [[1 2 3] {:cat Sammy, :dog Jack, :rabbit Henry} #{:cat :dog :rabbit}]
+(println lv8); -> [[1 2 3] {:cat Sammy, :dog Jack, :rabbit Henry}
+             ;     #{:cat :dog :rabbit}]
 
 (def lv8-len (lazy-byte-length lv8))
 (println lv8-len); -> 332
@@ -82,7 +83,8 @@ The following are defined in [aatree.core](https://github.com/laforge49/aatree/b
 (lazy-write lv8 bb)
 (.flip bb)
 (def lv9 (load-aavector bb))
-(println lv9); -> [[1 2 3] {:cat Sammy, :dog Jack, :rabbit Henry} #{:cat :dog :rabbit}]
+(println lv9); -> [[1 2 3] {:cat Sammy, :dog Jack, :rabbit Henry}
+             ;     #{:cat :dog :rabbit}]
 
 (def ls2 (lv9 2))
 (println ls2); -> #{:cat :dog :rabbit}
