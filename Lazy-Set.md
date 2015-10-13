@@ -2,17 +2,17 @@
 
 [[API]]
 
-A lazy map is an [[AAMap]] configured to support lazy desequencing and resequencing operations.
+A lazy set is an [[AASet]] configured to support lazy desequencing and resequencing operations.
 
 The following are defined in [aatree.core](https://github.com/laforge49/aatree/blob/master/src/aatree/core.clj):
-  - emptyLazyAAMap - An immutable empty lazy AAMap.
-  - (create-lazy-aamap) - Returns emptyLazyAAMap.
-  - (create-lazy-aamap [[opts|Options]]) - Returns an immutable empty AAMap. The opts map may contain a comparator to control the order of the entries as well as read-string options.
-  - (lazy-byte-length lazy-map) - Returns the number of bytes needed to hold the serialized map.
-  - (lazy-write lazy-map ByteBuffer) - Serializes the map into the byte buffer. Entries are serialized only when their serialized form has not been retained.
-  - (load-aamap ByteBuffer) - Returns a lazy map with an internal reference to the byte buffer. Deserialization will be performed lazily, as needed.
+  - emptyLazyAASet - An immutable empty lazy AASet.
+  - (create-lazy-aaset) - Returns emptyLazyAASet.
+  - (create-lazy-aaset [[opts|Options]]) - Returns an immutable empty AASet. The opts map may contain a comparator to control the order of the entries as well as read-string options.
+  - (lazy-byte-length lazy-set) - Returns the number of bytes needed to hold the serialized set.
+  - (lazy-write lazy-set ByteBuffer) - Serializes the set into the byte buffer. Entries are serialized only when their serialized form has not been retained.
+  - (load-aaset ByteBuffer) - Returns a lazy set with an internal reference to the byte buffer. Deserialization will be performed lazily, as needed.
 
-#### [Examples](https://github.com/laforge49/aatree/blob/master/test/aatree/lazy_map_examples.clj)
+#### [Examples](https://github.com/laforge49/aatree/blob/master/test/aatree/lazy_set_examples.clj)
 ```
 (ns aatree.lazy-map-examples
   (:require [aatree.core :refer :all])
