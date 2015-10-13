@@ -7,7 +7,7 @@ But as it implements the Indexed interface, it supports the [nth](https://clojur
 
 Depending on how it is configured, an AASet can be either a [[Basic Set]] or a [[Lazy Set]].
 
-extends clojure.lang.APersistentMap
+extends clojure.lang.APersistentSet
 
 implements [clojure.lang.IObj
                 clojure.lang.Reversible
@@ -16,4 +16,4 @@ implements [clojure.lang.IObj
                 clojure.lang.Indexed
                 aatree.nodes.INoded]
 
-[source](https://github.com/laforge49/aatree/blob/master/src/aatree/AAMap.clj)
+[source](https://github.com/laforge49/aatree/blob/master/src/aatree/AASet.clj)
