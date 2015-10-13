@@ -1,6 +1,6 @@
-[[API]]
-
 (New in 0.3.3.)
+
+[[API]]
 
 aatree.AASet is fully compatible with [clojure.core/sorted-set](https://clojuredocs.org/clojure.core/sorted-set).
 But as it implements the Indexed interface, it supports the [nth](https://clojuredocs.org/clojure.core/nth) method for accessing content by position.
