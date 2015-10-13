@@ -3,3 +3,7 @@
 [[AAVector]] - [[Basic Vector]], [[Lazy Vector]]
 
 [[CountedSequence]]
+
+#### New in 0.3.3
+
+[[AASet]] - [[Basic Set]], [[Lazy Set]]
