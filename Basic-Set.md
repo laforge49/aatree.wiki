@@ -1,3 +1,5 @@
+(New in 0.3.3.)
+
 [[API]]
 
 A basic set is an [[AASet]] with the simplest configuration--lazy desequencing and resequencing operations are not supported.
