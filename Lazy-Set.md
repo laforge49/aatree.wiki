@@ -2,7 +2,7 @@
 
 [[API]]
 
-A lazy set is an [[AASet]] configured to support lazy desequencing and resequencing operations.
+A lazy set is an [[AASet]] configured to support lazy deserializing and reserealizing operations.
 
 The following are defined in [aatree.core](https://github.com/laforge49/aatree/blob/master/src/aatree/core.clj):
   - emptyLazyAASet - An immutable empty lazy AASet.
