@@ -1,6 +1,6 @@
 [[API]]
 
-A basic map is an [[AAMap]] with the simplest configuration--lazy desequencing and resequencing operations are not supported.
+A basic map is a [[Sorted Map]] with the simplest configuration--lazy desequencing and resequencing operations are not supported.
 
 The following are defined in [aatree.core](https://github.com/laforge49/aatree/blob/master/src/aatree/core.clj):
   - emptyAAMap - An immutable empty AAMap.
