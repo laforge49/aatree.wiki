@@ -2,7 +2,7 @@
 
 [[API]]
 
-When configured with aatree.core.basic-opts, the [[Sorted Set]] created by the aatree.core.new-sorted-set function is an empty AATree [[Sorted Set]].
+When configured with aatree.core.basic-opts, the [[Sorted Set]] created by the aatree.core.new-sorted-set function is an empty [AASet](https://github.com/laforge49/aatree/blob/master/src/aatree/AASet.clj).
 
 #### [Examples](https://github.com/laforge49/aatree/blob/master/test/aatree/basic_sorted_set_examples.clj)
 ```
