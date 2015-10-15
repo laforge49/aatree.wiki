@@ -1,11 +1,6 @@
 [[API]]
 
-A basic map is a [[Sorted Map]] with the simplest configuration--lazy desequencing and resequencing operations are not supported.
-
-The following are defined in [aatree.core](https://github.com/laforge49/aatree/blob/master/src/aatree/core.clj):
-  - emptyAAMap - An immutable empty AAMap.
-  - (create-aamap) - Returns emptyAAMap.
-  - (create-aamap [[opts|Options]]) - Returns an immutable empty AAMap. The opts map may contain a comparator to control the order of the entries.
+When configured with aatree.core.basic-opts, the [[Sorted Map]] created by the aatree.core.new-sorted-map function is an empty AATree [sorted-map](https://clojuredocs.org/clojure.core/sorted-map).
 
 #### [Examples](https://github.com/laforge49/aatree/blob/master/test/aatree/basic_sorted_map_examples.clj)
 ```
