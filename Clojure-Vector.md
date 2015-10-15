@@ -1,6 +1,6 @@
-When configured with aatree.core.standard-opts, the aatree.core.new-sorted-map function creates a standard, empty Clojure [vector](https://clojuredocs.org/clojure.core/vector).
+When configured with aatree.core.standard-opts, the aatree.core.new-vector function creates a standard, empty Clojure [vector](https://clojuredocs.org/clojure.core/vector).
 
-#### [Examples](https://github.com/laforge49/aatree/blob/master/test/aatree/standard_sorted_map_examples.clj)
+#### [Examples](https://github.com/laforge49/aatree/blob/master/test/aatree/standard_vector_examples.clj)
 ```
 (ns aatree.standard-map-examples
   (:require [aatree.core :refer :all]))
