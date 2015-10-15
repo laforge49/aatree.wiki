@@ -2,12 +2,7 @@
 
 [[API]]
 
-A basic set is an [[AASet]] with the simplest configuration--lazy desequencing and resequencing operations are not supported.
-
-The following are defined in [aatree.core](https://github.com/laforge49/aatree/blob/master/src/aatree/core.clj):
-  - emptyAASet - An immutable empty AASet.
-  - (create-aaset) - Returns emptyAASet.
-  - (create-aaset [[opts|Options]]) - Returns an immutable empty AASet. The opts map may contain a comparator to control the order of the entries.
+When configured with aatree.core.basic-opts, the [[Sorted Set]] created by the aatree.core.new-sorted-set function is an empty AATree [[Sorted Set]].
 
 #### [Examples](https://github.com/laforge49/aatree/blob/master/test/aatree/basic_sorted_set_examples.clj)
 ```
