@@ -1,16 +1,17 @@
-When configured with aatree.core.standard-opts, the aatree.core.new-map function creates a standard, empty Clojure [sorted-map](https://clojuredocs.org/clojure.core/sorted-map).
+When configured with aatree.core.standard-opts, the aatree.core.new-set function creates a standard, empty Clojure [sorted-set](https://clojuredocs.org/clojure.core/sorted-set).
 
-#### [Examples](https://github.com/laforge49/aatree/blob/master/test/aatree/standard_map_examples.clj)
+#### [Examples](https://github.com/laforge49/aatree/blob/master/test/aatree/standard_set_examples.clj)
 ```
-(ns aatree.standard-map-examples
+(ns aatree.standard-set-examples
   (:require [aatree.core :refer :all]))
 
 (set! *warn-on-reflection* true)
 
 (def opts (standard-opts))
 
-(def bm1 (conj (new-map opts) {:dog "Jack" :cat "Sammy" :rabbit "Henry"}))
-(println bm1); -> {:cat Sammy, :dog Jack, :rabbit Henry}
+(def bs1 (conj (new-set opts) :dog :cat :rabbit))
+(println bs1); -> #{:cat :dog :rabbit}
 
-(println (rseq bm1)); -> ([:rabbit Henry] [:dog Jack] [:cat Sammy])
+(println (rseq bs1)); -> (:rabbit :dog :cat)
+
 ```
