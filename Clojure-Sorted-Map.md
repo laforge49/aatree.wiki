@@ -1,4 +1,4 @@
-When configured with aatree.core.standard-opts, the aatree.core.new-sorted-map function creates a standard, empty Clojure [sorted-map](https://clojuredocs.org/clojure.core/sorted-map).
+When configured with aatree.core.standard-opts, the [[Sorted Map]] created by the+aatree.core.new-sorted-map function is a standard, empty Clojure [sorted-map](https://clojuredocs.org/clojure.core/sorted-map).
 
 #### [Examples](https://github.com/laforge49/aatree/blob/master/test/aatree/standard_sorted_map_examples.clj)
 ```
