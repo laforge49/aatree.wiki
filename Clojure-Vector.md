@@ -1,4 +1,4 @@
-When configured with aatree.core.standard-opts, the aatree.core.new-vector function creates a standard, empty Clojure [vector](https://clojuredocs.org/clojure.core/vector).
+When configured with aatree.core.standard-opts, the [[Vector]] created by the aatree.core.new-vector function is a standard, empty Clojure [vector](https://clojuredocs.org/clojure.core/vector).
 
 #### [Examples](https://github.com/laforge49/aatree/blob/master/test/aatree/standard_vector_examples.clj)
 ```
