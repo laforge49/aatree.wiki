@@ -2,15 +2,23 @@ When configured with aatree.core.standard-opts, the aatree.core.new-vector funct
 
 #### [Examples](https://github.com/laforge49/aatree/blob/master/test/aatree/standard_vector_examples.clj)
 ```
-(ns aatree.standard-map-examples
+(ns aatree.standard-vector-examples
   (:require [aatree.core :refer :all]))
 
 (set! *warn-on-reflection* true)
 
 (def opts (standard-opts))
 
-(def bm1 (conj (new-sorted-map opts) {:dog "Jack" :cat "Sammy" :rabbit "Henry"}))
-(println bm1); -> {:cat Sammy, :dog Jack, :rabbit Henry}
+(def bv1 (conj (new-vector opts) 1 2 3))
+(println bv1); -> [1 2 3]
 
-(println (rseq bm1)); -> ([:rabbit Henry] [:dog Jack] [:cat Sammy])
+(def s1 (seq bv1))
+(println s1); -> (1 2 3)
+(println (count s1)); -> 3
+
+(def s2 (next s1))
+(println s2); -> (2 3)
+(println (count s2)); -> 2
+
+(println (rseq bv1)); -> (3 2 1)
 ```
