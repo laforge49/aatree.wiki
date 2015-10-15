@@ -1,5 +1,3 @@
-(New in 0.3.3.)
-
 [[API]]
 
 When configured with aatree.core.basic-opts, the [[Sorted Set]] created by the aatree.core.new-sorted-set function is an empty [AASet](https://github.com/laforge49/aatree/blob/master/src/aatree/AASet.clj).
