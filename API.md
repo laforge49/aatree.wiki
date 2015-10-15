@@ -1,9 +1,7 @@
-[[AAMap]] - [[Basic Map]], [[Lazy Map]]
+[[Maps]] - [[Clojure Sorted Map]], [[Basic Sorted Map]], [[Lazy Sorted Map]]
 
-[[AAVector]] - [[Basic Vector]], [[Lazy Vector]]
+[[Vectors]] - [[Clojure Vector]], [[Basic Vector]], [[Lazy Vector]]
+
+[[Sets]] - [[Clojure Set]], [[Basic Set]], [[Lazy Set]]
 
 [[CountedSequence]]
-
-#### New in 0.3.3
-
-[[AASet]] - [[Basic Set]], [[Lazy Set]]
