@@ -14,15 +14,18 @@ The following are defined in [aatree.core](https://github.com/laforge49/aatree/b
 
 #### [Examples](https://github.com/laforge49/aatree/blob/master/test/aatree/lazy_set_examples.clj)
 ```
-(ns aatree.lazy-set-examples
+(ns aatree.lazy-sorted-set-examples
   (:require [aatree.core :refer :all])
   (:import (java.nio ByteBuffer)))
 
 (set! *warn-on-reflection* true)
 
-(println (lazy-byte-length emptyLazyAASet)); -> 1
+(def opts (lazy-opts))
 
-(def ls1 (conj emptyLazyAASet :dog :cat :rabbit))
+(def empty-set (new-sorted-set opts))
+(println (lazy-byte-length empty-set)); -> 1
+
+(def ls1 (conj empty-set :dog :cat :rabbit))
 (println ls1); -> #{:cat :dog :rabbit}
 
 (def ls1-len (lazy-byte-length ls1))
