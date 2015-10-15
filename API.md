@@ -1,7 +1,7 @@
-[[Sorted Maps]] - [[Clojure Sorted Map]], [[Basic Sorted Map]], [[Lazy Sorted Map]]
+[[Sorted Map]] - [[Clojure Sorted Map]], [[Basic Sorted Map]], [[Lazy Sorted Map]]
 
-[[Vectors]] - [[Clojure Vector]], [[Basic Vector]], [[Lazy Vector]]
+[[Vector]] - [[Clojure Vector]], [[Basic Vector]], [[Lazy Vector]]
 
-[[Sorted Sets]] - [[Clojure Sorted Set]], [[Basic Sorted Set]], [[Lazy Sorted Set]]
+[[Sorted Set]] - [[Clojure Sorted Set]], [[Basic Sorted Set]], [[Lazy Sorted Set]]
 
 [[CountedSequence]]
