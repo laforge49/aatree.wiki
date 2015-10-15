@@ -1,6 +1,6 @@
 [[API]]
 
-When configured with aatree.core.basic-opts, the [[Sorted Map]] created by the aatree.core.new-sorted-map function is an empty AATree [sorted-map](https://clojuredocs.org/clojure.core/sorted-map).
+When configured with aatree.core.basic-opts, the [[Sorted Map]] created by the aatree.core.new-sorted-map function is an empty AATree [[Sorted Map]].
 
 #### [Examples](https://github.com/laforge49/aatree/blob/master/test/aatree/basic_sorted_map_examples.clj)
 ```
