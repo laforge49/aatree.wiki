@@ -2,6 +2,6 @@
 
 [[Vectors]] - [[Clojure Vector]], [[Basic Vector]], [[Lazy Vector]]
 
-[[Sorted Sets]] - [[Clojure Set]], [[Basic Set]], [[Lazy Set]]
+[[Sorted Sets]] - [[Clojure Sorted Set]], [[Basic Sorted Set]], [[Lazy Sorted Set]]
 
 [[CountedSequence]]
