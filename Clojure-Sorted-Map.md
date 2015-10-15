@@ -2,7 +2,7 @@ When configured with aatree.core.standard-opts, the aatree.core.new-sorted-map f
 
 #### [Examples](https://github.com/laforge49/aatree/blob/master/test/aatree/standard_sorted_map_examples.clj)
 ```
-(ns aatree.standard-map-examples
+(ns aatree.standard-sorted-map-examples
   (:require [aatree.core :refer :all]))
 
 (set! *warn-on-reflection* true)
