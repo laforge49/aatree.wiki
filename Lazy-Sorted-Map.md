@@ -2,7 +2,7 @@
 
 When configured with aatree.core.lazy-opts, the [[Sorted Map]] created by the aatree.core.new-sorted-map function is an empty [AAMap](https://github.com/laforge49/aatree/blob/master/src/aatree/AAMap.clj) configured to support lazy deserializng and reserializing operations:
   - (aatree.core.byte-length lazy-map) - Returns the number of bytes needed to hold the serialized sorted map.
-  - (aatree.core.put-bytebuffer lazy-map ByteBuffer) - Serializes the map into the byte buffer. Nodes are serialized only when a node or parent node has been updated.
+  - (aatree.core.put-bytebuffer lazy-sorted-map ByteBuffer) - Serializes the sorted map into the byte buffer. Nodes are serialized only when a node or parent node has been updated.
   - (aatree.core.load-lazy-sorted-map ByteBuffer) - Returns a lazy sorted map with internal references to the byte buffer. Deserialization will be performed lazily, as needed.
   - (aatree.core.load-lazy-sorted-map ByteBuffer opts) - Returns a lazy sorted map with internal references to the byte buffer. Deserialization will be performed lazily, as needed.
 
