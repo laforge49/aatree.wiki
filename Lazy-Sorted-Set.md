@@ -12,7 +12,7 @@ The following are defined in [aatree.core](https://github.com/laforge49/aatree/b
   - (lazy-write lazy-set ByteBuffer) - Serializes the set into the byte buffer. Entries are serialized only when their serialized form has not been retained.
   - (load-aaset ByteBuffer) - Returns a lazy set with an internal reference to the byte buffer. Deserialization will be performed lazily, as needed.
 
-#### [Examples](https://github.com/laforge49/aatree/blob/master/test/aatree/lazy_set_examples.clj)
+#### [Examples](https://github.com/laforge49/aatree/blob/master/test/aatree/lazy_Sorted_set_examples.clj)
 ```
 (ns aatree.lazy-sorted-set-examples
   (:require [aatree.core :refer :all])
@@ -23,17 +23,17 @@ The following are defined in [aatree.core](https://github.com/laforge49/aatree/b
 (def opts (lazy-opts))
 
 (def empty-set (new-sorted-set opts))
-(println (lazy-byte-length empty-set)); -> 1
+(println (byte-length empty-set)); -> 1
 
 (def ls1 (conj empty-set :dog :cat :rabbit))
 (println ls1); -> #{:cat :dog :rabbit}
 
-(def ls1-len (lazy-byte-length ls1))
+(def ls1-len (byte-length ls1))
 (println ls1-len); -> 85
 
 (def ^ByteBuffer bb (ByteBuffer/allocate ls1-len))
-(lazy-write ls1 bb)
+(put-bytebuffer ls1 bb)
 (.flip bb)
-(def ls2 (load-aaset bb))
+(def ls2 (load-lazy-set bb))
 (println ls2); -> #{:cat :dog :rabbit}
 ```
