@@ -4,7 +4,7 @@ When configured with aatree.core.lazy-opts, the [[Sorted Map]] created by the aa
   - (aatree.core.byte-length lazy-map) - Returns the number of bytes needed to hold the serialized sorted map.
   - (aatree.core.put-bytebuffer lazy-map ByteBuffer) - Serializes the map into the byte buffer. Nodes are serialized only when a node or parent node has been updated.
   - (aatree.core.load-lazy-sorted-map ByteBuffer) - Returns a lazy sorted map with internal references to the byte buffer. Deserialization will be performed lazily, as needed.
-  - (aatree.core.load-lazy-sorted-map ByteBuffer opts) - Returns a lazy sorted mapwith internal references to the byte buffer. Deserialization will be performed lazily, as needed.
+  - (aatree.core.load-lazy-sorted-map ByteBuffer opts) - Returns a lazy sorted map with internal references to the byte buffer. Deserialization will be performed lazily, as needed.
 
 #### [Examples](https://github.com/laforge49/aatree/blob/master/test/aatree/lazy_sorted_map_examples.clj)
 ```
