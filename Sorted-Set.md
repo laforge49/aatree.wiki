@@ -5,7 +5,7 @@
 aatree.AASet is fully compatible with [clojure.core/sorted-set](https://clojuredocs.org/clojure.core/sorted-set).
 But as it implements the Indexed interface, it supports the [nth](https://clojuredocs.org/clojure.core/nth) method for accessing content by position.
 
-Depending on how it is configured, an AASet can be either a [[Clojure Sorted Set]], a [[Basic Sorted Set]] or a [[Lazy Sorted Set]].
+The function aatree.core.new-sorted-set(opts), depending on how opts is configured, returns  a [[Clojure Sorted Set]], a [[Basic Sorted Set]] or a [[Lazy Sorted Set]].
 
 extends clojure.lang.APersistentSet
 
