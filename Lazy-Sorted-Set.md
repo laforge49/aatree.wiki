@@ -1,5 +1,3 @@
-(New in 0.3.3.)
-
 [[API]]
 
 A lazy set is an [[AASet]] configured to support lazy deserializing and reserealizing operations.
