@@ -1,4 +1,4 @@
-## [Lazy Map Benchmark](https://github.com/laforge49/aatree/blob/master/test/aatree/lazy-map-benchmark.clj)
+## [Lazy Map Benchmark](https://github.com/laforge49/aatree/blob/master/test/aatree/lazy_map_benchmark.clj)
 
 Time to build a lazy sorted map of size 1,000,000 = 24 seconds.
 
@@ -10,7 +10,7 @@ Time per complete update: 31 milliseconds.
 
 (Times will vary depending on the host system used to run the benchmarks.)
 
-## [Lazy Vector Benchmark](https://github.com/laforge49/aatree/blob/master/test/aatree/lazy-vector-benchmark.clj)
+## [Lazy Vector Benchmark](https://github.com/laforge49/aatree/blob/master/test/aatree/lazy_vector_benchmark.clj)
 
 Time to build a lazy vector of size 1,000,000 = 27 seconds.
 
