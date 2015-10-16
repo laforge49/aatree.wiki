@@ -1,14 +1,10 @@
 [[API]]
 
-A lazy map is an [[AAMap]] configured to support lazy deserializing and reserializing operations.
-
-The following are defined in [aatree.core](https://github.com/laforge49/aatree/blob/master/src/aatree/core.clj):
-  - emptyLazyAAMap - An immutable empty lazy AAMap.
-  - (create-lazy-aamap) - Returns emptyLazyAAMap.
-  - (create-lazy-aamap [[opts|Options]]) - Returns an immutable empty AAMap. The opts map may contain a comparator to control the order of the entries as well as read-string options.
-  - (lazy-byte-length lazy-map) - Returns the number of bytes needed to hold the serialized map.
-  - (lazy-write lazy-map ByteBuffer) - Serializes the map into the byte buffer. Entries are serialized only when their serialized form has not been retained.
-  - (load-aamap ByteBuffer) - Returns a lazy map with an internal reference to the byte buffer. Deserialization will be performed lazily, as needed.
+When configured with aatree.core.basic-opts, the [[Sorted Map]] created by the aatree.core.new-vector function is an empty [AAMap](https://github.com/laforge49/aatree/blob/master/src/aatree/AAMap.clj) configured to support lazy deserializng and reserializing operations:
+  - (aatree.core.byte-length lazy-map) - Returns the number of bytes needed to hold the serialized sorted map.
+  - (aatree.core.put-bytebuffer lazy-map ByteBuffer) - Serializes the map into the byte buffer. Nodes are serialized only when a node or parent node has been updated.
+  - (aatree.core.load-lazy-vector ByteBuffer) - Returns a lazy sorted map with internal references to the byte buffer. Deserialization will be performed lazily, as needed.
+  - (aatree.core.load-lazy-vector ByteBuffer opts) - Returns a lazy vector with internal references to the byte buffer. Deserialization will be performed lazily, as needed.
 
 #### [Examples](https://github.com/laforge49/aatree/blob/master/test/aatree/lazy_sorted_map_examples.clj)
 ```
