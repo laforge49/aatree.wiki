@@ -7,11 +7,11 @@ The function aatree.core.new-sorted-map(opts), depending on how opts is configur
 
 extends clojure.lang.APersistentMap
 
-implements [clojure.lang.IObj
-                clojure.lang.Reversible
-                clojure.lang.Sorted
-                clojure.lang.Counted
-                clojure.lang.Indexed
+implements [clojure.lang.IObj,
+                clojure.lang.Reversible,
+                clojure.lang.Sorted,
+                clojure.lang.Counted,
+                clojure.lang.Indexed,
                 aatree.nodes.INoded]
 
 [source](https://github.com/laforge49/aatree/blob/master/src/aatree/AAMap.clj)
