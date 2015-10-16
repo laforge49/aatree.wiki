@@ -3,7 +3,8 @@
 When configured with aatree.core.basic-opts, the [[Vector]] created by the aatree.core.new-vector function is an empty [AAVector](https://github.com/laforge49/aatree/blob/master/src/aatree/AAVector.clj) configured to support lazy deserializng and reserializing operations:
   - (aatree.core.lazy-byte-length lazy-vector) - Returns the number of bytes needed to hold the serialize vector.
   - (aatree.core.lazy-write lazy-vector ByteBuffer) - Serializes the vector into the byte buffer. Entries are serialized only when their serialized form has not been retained.
-  - (aatree.core.load-aavector ByteBuffer) - Returns a lazy vector with an internal reference to the byte buffer. Deserialization will be performed lazily, as needed.
+  - (aatree.core.load-lazy-vector ByteBuffer) - Returns a lazy vector with an internal reference to the byte buffer. Deserialization will be performed lazily, as needed.
+  - (aatree.core.load-lazy-vector ByteBuffer opts) - Returns a lazy vector with an internal reference to the byte buffer. Deserialization will be performed lazily, as needed.
 
 #### [Examples](https://github.com/laforge49/aatree/blob/master/test/aatree/lazy_vector_examples.clj)
 ```
@@ -30,7 +31,7 @@ When configured with aatree.core.basic-opts, the [[Vector]] created by the aatre
 (def ^ByteBuffer bb (ByteBuffer/allocate lv1-len))
 (lazy-write lv1 bb)
 (.flip bb)
-(def lv2 (load-aavector bb))
+(def lv2 (load-lazy-vector bb))
 (println lv2); -> [1 2 3]
 
 (def lv3 (conj empty-vec lv1))
@@ -42,7 +43,7 @@ When configured with aatree.core.basic-opts, the [[Vector]] created by the aatre
 (def ^ByteBuffer bb (ByteBuffer/allocate lv3-len))
 (lazy-write lv3 bb)
 (.flip bb)
-(def lv4 (load-aavector bb))
+(def lv4 (load-lazy-vector bb))
 (println lv4); -> [[1 2 3]]
 
 (def lv5 (lv4 0))
@@ -59,7 +60,7 @@ When configured with aatree.core.basic-opts, the [[Vector]] created by the aatre
 (def ^ByteBuffer bb (ByteBuffer/allocate lv6-len))
 (lazy-write lv6 bb)
 (.flip bb)
-(def lv7 (load-aavector bb))
+(def lv7 (load-lazy-vector bb))
 (println lv7); -> [[1 2 3] {:cat Sammy, :dog Jack, :rabbit Henry}]
 
 (def lm2 (lv7 1))
@@ -77,7 +78,7 @@ When configured with aatree.core.basic-opts, the [[Vector]] created by the aatre
 (def ^ByteBuffer bb (ByteBuffer/allocate lv8-len))
 (lazy-write lv8 bb)
 (.flip bb)
-(def lv9 (load-aavector bb))
+(def lv9 (load-lazy-vector bb))
 (println lv9); -> [[1 2 3] {:cat Sammy, :dog Jack, :rabbit Henry}
              ;     #{:cat :dog :rabbit}]
 
