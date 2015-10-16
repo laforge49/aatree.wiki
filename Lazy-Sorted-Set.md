@@ -12,7 +12,7 @@ The following are defined in [aatree.core](https://github.com/laforge49/aatree/b
   - (lazy-write lazy-set ByteBuffer) - Serializes the set into the byte buffer. Entries are serialized only when their serialized form has not been retained.
   - (load-aaset ByteBuffer) - Returns a lazy set with an internal reference to the byte buffer. Deserialization will be performed lazily, as needed.
 
-#### [Examples](https://github.com/laforge49/aatree/blob/master/test/aatree/lazy_Sorted_set_examples.clj)
+#### [Examples](https://github.com/laforge49/aatree/blob/master/test/aatree/lazy_sorted_set_examples.clj)
 ```
 (ns aatree.lazy-sorted-set-examples
   (:require [aatree.core :refer :all])
