@@ -1,6 +1,6 @@
 [[API]]
 
-When configured with aatree.core.basic-opts, the [[Vector]] created by the aatree.core.new-vector function is an empty [AAVector](https://github.com/laforge49/aatree/blob/master/src/aatree/AAVector.clj) configured to support lazy deserializng and reserializing operations:
+When configured with aatree.core.lazy-opts, the [[Vector]] created by the aatree.core.new-vector function is an empty [AAVector](https://github.com/laforge49/aatree/blob/master/src/aatree/AAVector.clj) configured to support lazy deserializng and reserializing operations:
   - (aatree.core.byte-length lazy-vector) - Returns the number of bytes needed to hold the serialized vector.
   - (aatree.core.put-bytebuffer lazy-vector ByteBuffer) - Serializes the vector into the byte buffer. Nodes are serialized only when a node or parent node has been updated.
   - (aatree.core.load-lazy-vector ByteBuffer) - Returns a lazy vector with internal references to the byte buffer. Deserialization will be performed lazily, as needed.
