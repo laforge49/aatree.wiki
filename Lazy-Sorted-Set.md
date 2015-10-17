@@ -3,8 +3,7 @@
 When configured with aatree.core.lazy-opts, the [[Sorted Set]] created by the aatree.core.new-sorted-set function is an empty [AASet](https://github.com/laforge49/aatree/blob/master/src/aatree/AASet.clj) configured to support lazy deserializng and reserializing operations:
   - (aatree.core.byte-length lazy-set) - Returns the number of bytes needed to hold the serialized sorted set.
   - (aatree.core.put-bytebuffer lazy-sorted-set ByteBuffer) - Serializes the sorted set into the byte buffer. Nodes are serialized only when a node or parent node has been updated.
-  - (aatree.core.load-lazy-sorted-set ByteBuffer) - Returns a lazy sorted set with internal references to the byte buffer. Deserialization will be performed lazily, as needed.
-  - (aatree.core.load-lazy-sorted-set ByteBuffer opts) - Returns a lazy sorted set with internal references to the byte buffer. Deserialization will be performed lazily, as needed.
+  - (aatree.core.load-sorted-set ByteBuffer opts) - Returns a sorted set with internal references to the byte buffer. Deserialization will be performed lazily, as needed.
 
 #### [Examples](https://github.com/laforge49/aatree/blob/master/test/aatree/lazy_sorted_set_examples.clj)
 ```
