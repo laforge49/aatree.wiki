@@ -1,4 +1,4 @@
-For saving data from disk and subsequently reloading it, two methods are provided:
+For saving data to disk and subsequently reloading it, two methods are provided:
  - (aatree.core.file-save ByteBuffer File) and
  - (aatree.core.file-load ByteBuffer File).
 
