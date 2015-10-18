@@ -1,5 +1,8 @@
 For saving data from disk and subsequently reloading it, two methods are provided:
  - (aatree.core.file-save ByteBuffer File) and
+
+#### Example
+```
 (ns aatree.file-example
   (:require [aatree.core :refer :all])
   (:import (java.nio ByteBuffer)
@@ -20,7 +23,4 @@ For saving data from disk and subsequently reloading it, two methods are provide
       bm2 (load-sorted-map bb opts)]
   (println bm2))
  - (aatree.core.file-load ByteBuffer File).
-
-#### Example
-```
 ```
