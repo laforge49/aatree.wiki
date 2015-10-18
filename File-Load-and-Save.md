@@ -1,5 +1,6 @@
 For saving data from disk and subsequently reloading it, two methods are provided:
  - (aatree.core.file-save ByteBuffer File) and
+ - (aatree.core.file-load ByteBuffer File).
 
 #### Example
 ```
@@ -22,5 +23,4 @@ For saving data from disk and subsequently reloading it, two methods are provide
 (let [^ByteBuffer bb (file-load (File. "file-example.lazy"))
       bm2 (load-sorted-map bb opts)]
   (println bm2))
- - (aatree.core.file-load ByteBuffer File).
 ```
