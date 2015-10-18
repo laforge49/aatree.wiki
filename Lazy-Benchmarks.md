@@ -1,12 +1,12 @@
 ## [Lazy Map Benchmark](https://github.com/laforge49/aatree/blob/master/test/aatree/lazy_map_benchmark.clj)
 
-Time to build a lazy sorted map of size 1,000,000 = 24 seconds.
+Time to build a lazy sorted map of size 1,000,000 = 25 seconds.
 
-Time per entry: 24 microseconds.
+Time per entry: 25 microseconds.
 
-Time to deserialize/update/reserialize  1,000 times = 31 seconds.
+Time to deserialize/update/reserialize  1,000 times = 32 seconds.
 
-Time per complete update: 31 milliseconds.
+Time per complete update: 32 milliseconds.
 
 (Times will vary depending on the host system used to run the benchmarks.)
 
