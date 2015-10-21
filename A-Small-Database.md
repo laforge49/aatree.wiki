@@ -7,8 +7,6 @@ Calf is a small database written using lazy aatree structures. On disk there are
 - (calf-get opts) Returns the sorted aamap held by the database.
 - (calf-put aamap opts) Replaces the sorted aamap held by the database. **Incorrect!**
 
-The calf-get and calf-put methods are thread-safe.
-
 #### [Calf Test](https://github.com/laforge49/aatree/blob/master/test/aatree/calf_test.clj)
 ```
 (ns aatree.calf-test
