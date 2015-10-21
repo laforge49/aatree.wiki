@@ -2,7 +2,7 @@
 
 When configured with aatree.core.lazy-opts, the [[Sorted Map]] created by the aatree.core.new-sorted-map function is an empty [AAMap](https://github.com/laforge49/aatree/blob/master/src/aatree/AAMap.clj) configured to support lazy deserializng and reserializing operations:
   - (aatree.core.byte-length lazy-map) - Returns the number of bytes needed to hold the serialized sorted map.
-  - (aatree.core.put-bytebuffer lazy-sorted-map ByteBuffer) - Serializes the sorted map into the byte buffer. Nodes are serialized only when a node or parent node has been updated.
+  - (aatree.core.put-aa ByteBuffer lazy-sorted-map) - Serializes the sorted map into the byte buffer. Nodes are serialized only when a node or parent node has been updated.
   - (aatree.core.load-sorted-map ByteBuffer opts) - Returns a sorted map with internal references to the byte buffer. Deserialization will be performed lazily, as needed.
 
 #### [Examples](https://github.com/laforge49/aatree/blob/master/test/aatree/lazy_sorted_map_examples.clj)
@@ -28,7 +28,7 @@ When configured with aatree.core.lazy-opts, the [[Sorted Map]] created by the aa
 (println lm1-len); -> 143
 
 (def ^ByteBuffer bb (ByteBuffer/allocate lm1-len))
-(put-bytebuffer lm1 bb)
+(put-aa bb lm1)
 (.flip bb)
 (def lm2 (load-sorted-map bb opts))
 (println lm2); -> {:cat Sammy, :dog Jack, :rabbit Henry}
@@ -41,7 +41,7 @@ When configured with aatree.core.lazy-opts, the [[Sorted Map]] created by the aa
 (println lm3-len); -> 230
 
 (def ^ByteBuffer bb (ByteBuffer/allocate lm3-len))
-(put-bytebuffer lm3 bb)
+(put-aa bb lm3)
 (.flip bb)
 (def lm4 (load-sorted-map bb opts))
 (println lm4); -> {:cat Sammy, :dog Jack, :vct [1 2 3], :rabbit Henry}
@@ -54,7 +54,7 @@ When configured with aatree.core.lazy-opts, the [[Sorted Map]] created by the aa
 (println lm6-len); -> 341
 
 (def ^ByteBuffer bb (ByteBuffer/allocate lm6-len))
-(put-bytebuffer lm6 bb)
+(put-aa bb lm6)
 (.flip bb)
 (def lm7 (load-sorted-map bb opts))
 (println lm7); -> {:cat Sammy, :dog Jack, :vct [1 2 3], :map {b :bandana, h :hat}, :rabbit Henry}
@@ -67,7 +67,7 @@ When configured with aatree.core.lazy-opts, the [[Sorted Map]] created by the aa
 (println lm8-len); -> 440
 
 (def ^ByteBuffer bb (ByteBuffer/allocate lm8-len))
-(put-bytebuffer lm8 bb)
+(put-aa bb lm8)
 (.flip bb)
 (def lm9 (load-sorted-map bb opts))
 (println lm9); -> {:cat Sammy, :dog Jack, :map {b :bandana, h :hat}, :rabbit Henry, :set #{a b c}, :vct [1 2 3]}
