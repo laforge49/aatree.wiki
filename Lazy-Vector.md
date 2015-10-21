@@ -2,7 +2,7 @@
 
 When configured with aatree.core.lazy-opts, the [[Vector]] created by the aatree.core.new-vector function is an empty [AAVector](https://github.com/laforge49/aatree/blob/master/src/aatree/AAVector.clj) configured to support lazy deserializng and reserializing operations:
   - (aatree.core.byte-length lazy-vector) - Returns the number of bytes needed to hold the serialized vector.
-  - (aatree.core.put-bytebuffer lazy-vector ByteBuffer) - Serializes the vector into the byte buffer. Nodes are serialized only when a node or parent node has been updated.
+  - (aatree.core.put-aa ByteBuffer lazy-vector) - Serializes the vector into the byte buffer. Nodes are serialized only when a node or parent node has been updated.
   - (aatree.core.load-vector ByteBuffer opts) - Returns a vector with internal references to the byte buffer. Deserialization will be performed lazily, as needed.
 
 #### [Examples](https://github.com/laforge49/aatree/blob/master/test/aatree/lazy_vector_examples.clj)
@@ -28,7 +28,7 @@ When configured with aatree.core.lazy-opts, the [[Vector]] created by the aatree
 (println lv1-len); -> 61
 
 (def ^ByteBuffer bb (ByteBuffer/allocate lv1-len))
-(put-bytebuffer lv1 bb)
+(put-aa bb lv1)
 (.flip bb)
 (def lv2 (load-vector bb opts))
 (println lv2); -> [1 2 3]
@@ -40,7 +40,7 @@ When configured with aatree.core.lazy-opts, the [[Vector]] created by the aatree
 (println lv3-len); -> 76
 
 (def ^ByteBuffer bb (ByteBuffer/allocate lv3-len))
-(put-bytebuffer lv3 bb)
+(put-aa bb lv3)
 (.flip bb)
 (def lv4 (load-vector bb opts))
 (println lv4); -> [[1 2 3]]
@@ -57,7 +57,7 @@ When configured with aatree.core.lazy-opts, the [[Vector]] created by the aatree
 (println lv6-len); -> 233
 
 (def ^ByteBuffer bb (ByteBuffer/allocate lv6-len))
-(put-bytebuffer lv6 bb)
+(put-aa bb lv6)
 (.flip bb)
 (def lv7 (load-vector bb opts))
 (println lv7); -> [[1 2 3] {:cat Sammy, :dog Jack, :rabbit Henry}]
@@ -75,7 +75,7 @@ When configured with aatree.core.lazy-opts, the [[Vector]] created by the aatree
 (println lv8-len); -> 332
 
 (def ^ByteBuffer bb (ByteBuffer/allocate lv8-len))
-(put-bytebuffer lv8 bb)
+(put-aa bb lv8)
 (.flip bb)
 (def lv9 (load-vector bb opts))
 (println lv9); -> [[1 2 3] {:cat Sammy, :dog Jack, :rabbit Henry}
