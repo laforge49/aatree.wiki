@@ -1,4 +1,4 @@
-**Not Yet Working**
+**Not Yet Working**--Design flaw
 
 Calf is a small database written using lazy aatree structures. On disk there are two blocks which are written alternately, which makes it a C.O.W (Copy-On-Write) database. When opened, both blocks are read and the newest valid block is used. (Each block contains a transaction counter and a checksum.) The API is quite short:
 - (calf-open file block-size) Opens the database. The top-level data structure held by the database is a lazy sorted map. The opts map is returned.
