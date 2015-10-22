@@ -69,3 +69,6 @@ A vector of options to be used when creating the db agent. If not present, an em
 
 The function to close calf.
 
+#### :db-get-sorted-map
+
+The function to get the aamap held by the database.
