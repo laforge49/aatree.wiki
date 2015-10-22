@@ -24,7 +24,6 @@ Calf is a small database written using lazy aatree structures. On disk there are
         data (calf-get opts)
         _ (is (= data {}))
         _ (calf-update (fn [aamap opts]
-                         (println 55555)
                          (assoc aamap :fun "Clojure"))
                        opts)
         data (calf-get opts)
