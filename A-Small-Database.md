@@ -3,7 +3,7 @@ Calf is a small database written using lazy aatree structures. On disk there are
 - (calf-open file block-size opts) Opens the database. The updated opts map is returned.
 - (calf-close opts) Closes the database. The updated opts map is returned.
 - (calf-get opts) Returns the sorted aamap held by the database.
-- (calf-update f opts) Calls (f aamap opts) in the context of the database atom where aamap is the old contents of the database and the returned value is the updated contents.
+- (calf-update f opts) Calls (f aamap opts) in the context of the database atom where aamap is the old contents of the database and the returned value is the updated contents. If an exception is thrown, the stack trace is printed and the exception is rethrown.
 
 #### [Calf Test](https://github.com/laforge49/aatree/blob/master/test/aatree/calf_test.clj)
 ```
