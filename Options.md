@@ -53,7 +53,9 @@ used to manage database updates.
 
 The timeout value, in milliseconds, passed to 
 [await-for](http://clojure.github.io/clojure/clojure.core-api.html#clojure.core/await-for)
-when waiting for the completion of a database update.
+when waiting for the completion of a database update. But if no timeout value is given, then
+[await](http://clojure.github.io/clojure/clojure.core-api.html#clojure.core/await)
+is used instead.
 
 #### :db-file
 
