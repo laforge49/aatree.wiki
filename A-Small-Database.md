@@ -1,11 +1,9 @@
-**Not Yet Working**--Design flaw
-
 Calf is a small database written using lazy aatree structures. On disk there are two blocks which are written alternately, which makes it a C.O.W (Copy-On-Write) database. When opened, both blocks are read and the newest valid block is used. (Each block contains a transaction counter and a checksum.) The API is quite short:
 - (calf-open file block-size) Opens the database. The top-level data structure held by the database is a lazy sorted map. The opts map is returned.
 - (calf-open file block-size opts) Opens the database. The updated opts map is returned.
 - (calf-close opts) Closes the database. The updated opts map is returned.
 - (calf-get opts) Returns the sorted aamap held by the database.
-- (calf-put aamap opts) Replaces the sorted aamap held by the database. **Incorrect!**
+- (calf-update f opts) Calls (f aamap opts) in the context of the database atom where aamap is the old contents of the database and the returned value is the updated contents.
 
 #### [Calf Test](https://github.com/laforge49/aatree/blob/master/test/aatree/calf_test.clj)
 ```
@@ -24,9 +22,10 @@ Calf is a small database written using lazy aatree structures. On disk there are
         _ (is (= (calf-transaction-count opts) 2))
         data (calf-get opts)
         _ (is (= data {}))
-        data (assoc data :fun "Clojure")
-        _ (is (= data {:fun "Clojure"}))
-        _ (calf-put data opts)
+        _ (calf-update (fn [aamap opts]
+                         (println 55555)
+                         (assoc aamap :fun "Clojure"))
+                       opts)
         data (calf-get opts)
         _ (is (= data {:fun "Clojure"}))
         _ (is (= (calf-transaction-count opts) 3))
