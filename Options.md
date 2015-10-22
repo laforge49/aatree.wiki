@@ -61,4 +61,4 @@ The File object naming the database file.
 
 #### :db-agent-options
 
-Options to be used when creating the db agent.
+A vector of options to be used when creating the db agent. If not present, an empty vector is used.
