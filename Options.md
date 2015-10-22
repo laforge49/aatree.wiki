@@ -58,3 +58,7 @@ when waiting for the completion of a database update.
 #### :db-file
 
 The File object naming the database file.
+
+#### :db-agent-options
+
+Options to be used when creating the db agent.
