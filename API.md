@@ -5,3 +5,5 @@
 [[Sorted Set]] - [[Clojure Sorted Set]], [[Basic Sorted Set]], [[Lazy Sorted Set]]
 
 [[CountedSequence]]
+
+[[Options]]
