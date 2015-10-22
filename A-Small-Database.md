@@ -2,7 +2,7 @@ Calf is a small database written using lazy aatree structures. On disk there are
 - (aatree.calf.calf-open file block-size) Opens the database. The top-level data structure held by the database is a lazy sorted map. The updated opts map is returned.
 - (aatree.calf.calf-open file block-size opts) Opens the database. The updated opts map is returned.
 - (aatree.core.db-close opts) Closes the database. The updated opts map is returned.
-- (calf-get-sorted-map opts) Returns the sorted aamap held by the database.
+- (aatree.core.db-get-sorted-map opts) Returns the sorted aamap held by the database.
 - (calf-send-updater f opts) Uses send to call (f aamap opts) in the context of the database atom where aamap is the old contents of the database and the returned value is the updated contents. If an exception is thrown by f, the stack trace is printed and the exception is rethrown.
 - (calf-update f opts) Calls calf-send-updater and then waits for completion. If :send-update-timeout is specified in opts, then a timeout will occur after the given number of milliseconds.
 
@@ -21,19 +21,19 @@ Calf is a small database written using lazy aatree structures. On disk there are
 
   (let [opts (calf-open (File. "calf-test.calf") 10000)
         _ (is (= (calf-transaction-count opts) 2))
-        aamap (calf-get-sorted-map opts)
+        aamap (db-get-sorted-map opts)
         _ (is (= aamap {}))
         _ (calf-update (fn [aamap opts]
                          (assoc aamap :fun "Clojure"))
                        opts)
-        aamap (calf-get-sorted-map opts)
+        aamap (db-get-sorted-map opts)
         _ (is (= aamap {:fun "Clojure"}))
         _ (is (= (calf-transaction-count opts) 3))
         _ (db-close opts)])
 
   (let [opts (calf-open (File. "calf-test.calf") 10000)
         _ (is (= (calf-transaction-count opts) 3))
-        aamap (calf-get-sorted-map opts)
+        aamap (db-get-sorted-map opts)
         _ (is (= aamap {:fun "Clojure"}))
         _ (db-close opts)]))
 ```
