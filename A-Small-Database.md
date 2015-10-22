@@ -1,7 +1,7 @@
 Calf is a small database written using lazy aatree structures. On disk there are two blocks which are written alternately, which makes it a C.O.W (Copy-On-Write) database. When opened, both blocks are read and the newest valid block is used. (Each block contains a transaction count and a checksum.) The API is quite short:
-- (calf-open file block-size) Opens the database. The top-level data structure held by the database is a lazy sorted map. The opts map is returned.
+- (aatree.calf.calf-open file block-size) Opens the database. The top-level data structure held by the database is a lazy sorted map. The opts map is returned.
 - (calf-open file block-size opts) Opens the database. The updated opts map is returned.
-- (calf-close opts) Closes the database. The updated opts map is returned.
+- (aatree.core.db-close opts) Closes the database. The updated opts map is returned.
 - (calf-get-sorted-map opts) Returns the sorted aamap held by the database.
 - (calf-send-updater f opts) Uses send to call (f aamap opts) in the context of the database atom where aamap is the old contents of the database and the returned value is the updated contents. If an exception is thrown by f, the stack trace is printed and the exception is rethrown.
 - (calf-update f opts) Calls calf-send-updater and then waits for completion. If :send-update-timeout is specified in opts, then a timeout will occur after the given number of milliseconds.
