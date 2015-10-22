@@ -72,3 +72,7 @@ The function to close calf.
 #### :db-get-sorted-map
 
 The function to get the aamap held by the database.
+
+#### :db-transaction-count
+
+The function to get the number of updates that have been applied to the database.
