@@ -22,7 +22,7 @@ Use the :default key to specify a function of two args that will, if present and
 
 #### :aacontext
 
-Used internally to provide serialization / deserialization logic specific to structures like AAVector and AAMap. (New in 0.3.2.)
+Used internally to provide serialization / deserialization logic specific to structures like AAVector and AAMap. 
 
 #### :new-sorted-map
 
@@ -35,3 +35,26 @@ A factory method for creating vectors.
 #### :new-sorted-set
 
 A factory method for creating sorted sets.
+
+#### :db-block-size
+
+The size of a database block, in bytes.
+
+#### :db-file-channel
+
+The open FileChannel used by the database.
+
+#### :db-agent
+
+The [agent](http://clojure.github.io/clojure/clojure.core-api.html#clojure.core/agent)
+used to manage database updates.
+
+#### :send-update-timeout
+
+The timeout value, in milliseconds, passed to 
+[await-for](http://clojure.github.io/clojure/clojure.core-api.html#clojure.core/await-for)
+when waiting for the completion of a database update.
+
+#### :db-file
+
+The File object naming the database file.
