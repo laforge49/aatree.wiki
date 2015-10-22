@@ -29,11 +29,11 @@ Calf is a small database written using lazy aatree structures. On disk there are
         aamap (calf-get-sorted-map opts)
         _ (is (= aamap {:fun "Clojure"}))
         _ (is (= (calf-transaction-count opts) 3))
-        _ (calf-close opts)])
+        _ (db-close opts)])
 
   (let [opts (calf-open (File. "calf-test.calf") 10000)
         _ (is (= (calf-transaction-count opts) 3))
         aamap (calf-get-sorted-map opts)
         _ (is (= aamap {:fun "Clojure"}))
-        _ (calf-close opts)]))
+        _ (db-close opts)]))
 ```
