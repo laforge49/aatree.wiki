@@ -26,15 +26,15 @@ Used internally to provide serialization / deserialization logic specific to str
 
 #### :new-sorted-map
 
-A factory method for creating sorted maps.
+A factory function for creating sorted maps.
 
 #### :new-vector
 
-A factory method for creating vectors.
+A factory function for creating vectors.
 
 #### :new-sorted-set
 
-A factory method for creating sorted sets.
+A factory function for creating sorted sets.
 
 #### :db-block-size
 
@@ -64,3 +64,8 @@ The File object naming the database file.
 #### :db-agent-options
 
 A vector of options to be used when creating the db agent. If not present, an empty vector is used.
+
+#### :db-close
+
+The function to close calf.
+
