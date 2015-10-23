@@ -4,7 +4,7 @@ Calf is a small database written using lazy aatree structures. On disk there are
 - (aatree.core.db-close opts) Closes the database. The updated opts map is returned.
 - (aatree.core.db-get-sorted-map opts) Returns the sorted aamap held by the database.
 - (aatree.core.db-transaction-count opts) Returns the number of updates that have been applied to the database.
-- (calf-send-updater f opts) Uses send to call (f aamap opts) in the context of the database atom where aamap is the old contents of the database and the returned value is the updated contents. If an exception is thrown by f, the stack trace is printed and the exception is rethrown.
+- (aatree.core.db--send-updater f opts) Uses send to call (f aamap opts) in the context of the database atom where aamap is the old contents of the database and the returned value is the updated contents. If an exception is thrown by f, the stack trace is printed and the exception is rethrown.
 - (calf-update f opts) Calls calf-send-updater and then waits for completion. If :send-update-timeout is specified in opts, then a timeout will occur after the given number of milliseconds.
 
 #### [Calf Test](https://github.com/laforge49/aatree/blob/master/test/aatree/calf_test.clj)
