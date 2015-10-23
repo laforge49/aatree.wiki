@@ -79,4 +79,4 @@ The function to get the number of updates that have been applied to the database
 
 #### :db-send
 
-A function to send an update to the database actor.
+A function to send an update function to the database actor.
