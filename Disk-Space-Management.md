@@ -12,6 +12,6 @@ The operations on this state are:
 
 Available blocks are tracked using a bit-map. The maximum size of the database then size of the disk blocks * the number of bits in the bit-map. When a block is allocated, the corresponding bit in the bit-map is turned off. And when the release of a block is complete, the corresponding bit is set.
 
-Release-pending blocks are tracked in a sorted map, keyed by timestamp. This allows them to be aged before being made available--so that any long-running queries active at the time their release was initiated will have been completed. the assumption then is that there will be a time-limit on long-running queries.
+Release-pending blocks are tracked in a sorted aamap, keyed by timestamp. This allows them to be aged before being made available--so that any long-running queries active at the time their release was initiated will have been completed. the assumption then is that there will be a time-limit on long-running queries.
 
-The disk management functions will be implemented as closures accessible via thread-bound references which remain bound only while a transaction update is being bound. Access to these functions then is limited to the thread which is performing the update operation.
+The bit-set used to track available blocks and the aamap tracking the release-pending blocks are accessible via dynamic vars, i.e. thread local variables that are only bound during a database update.
