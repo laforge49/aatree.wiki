@@ -84,3 +84,28 @@ A function to send an update function to the database actor.
 #### :db-update
 
 A function which sends an update function and then waits for completion.
+
+#### :max-db-size
+
+Upper limit on the size of the database file.
+
+#### :db-allocated
+
+A function which returns the number of allocated blocks.
+
+#### :db-allocate
+
+A function which allocates a disk block.
+
+#### :db-release-pending
+
+A function which returns an aavector holding the allocated blocks which have been released but which are not yet available for reuse.
+
+#### :db-release
+
+A function used to release a disk block for subsequent, but not immediate, reuse.
+
+#### :db-process-pending
+
+A function used to free released blocks of a given age for immediate reuse.
+
