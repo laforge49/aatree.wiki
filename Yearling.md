@@ -1,0 +1,1 @@
+Calf is a small database written using lazy aatree structures. So it is very similar to the Calf database. Only it provides a facility for managing disk space. Think of Yearling as a framework that is ready for [B-trees](https://en.wikipedia.org/wiki/B-tree)
