@@ -6,9 +6,10 @@ Calf is a small database written using lazy aatree structures. So it is very sim
 - (aatree.core.db-transaction-count opts) Returns the number of updates that have been applied to the database.
 - (aatree.core.db-send-updater f opts) Uses send to call (f aamap opts) in the context of the database atom where aamap is the old contents of the database and the returned value is the updated contents. If an exception is thrown by f, the stack trace is printed and the exception is rethrown.
 - (aatree.core.db-update f opts) Calls db-send and then waits for completion. If :send-update-timeout is specified in opts, then a timeout will occur after the given number of milliseconds.
-- (aatree.core.db-allocated opts)
-- (aatree.core.db-allocate opts)
-- (aatree.core.db-release-pending opts)
+- (aatree.core.db-allocated opts) Returns the number of disk blocks which are either in-use or pending release.
+- (aatree.core.db-allocate opts) Allocates a disk block and returns its position within the file. Callable only while updating the database.
+- (aatree.core.db-release-pending opts) Returns an aavector of vectors, where each sub-vector contains:
+  1. The time (in milliseconds) when a disk block was released.
 - (aatree.core.db-release block-position opts)
 - (aatree.core.db-process-pending age trans opts)
 
