@@ -1,5 +1,11 @@
-Calf is a small database written using lazy aatree structures. So it is very similar to the Calf database. Only it provides a facility for managing disk space. Think of Yearling as a framework ready to support [B-trees](https://en.wikipedia.org/wiki/B-tree).
-
+Calf is a small database written using lazy aatree structures. So it is very similar to the Calf database. Only it provides a facility for managing disk space. Think of Yearling as a framework ready to support [B-trees](https://en.wikipedia.org/wiki/B-tree). The API is a bit long, but many of the functions are the same which work with the Calf database:
+- (aatree.yearling.yearling-open file block-size max-db-size) Opens the database. The top-level data structure held by the database is a lazy sorted map. The updated opts map is returned.
+- (aatree.yearling.yearling-open file block-size max-db-size opts) Opens the database. The updated opts map is returned.
+- (aatree.core.db-close opts) Closes the database. The updated opts map is returned.
+- (aatree.core.db-get-sorted-map opts) Returns the sorted aamap held by the database.
+- (aatree.core.db-transaction-count opts) Returns the number of updates that have been applied to the database.
+- (aatree.core.db-send-updater f opts) Uses send to call (f aamap opts) in the context of the database atom where aamap is the old contents of the database and the returned value is the updated contents. If an exception is thrown by f, the stack trace is printed and the exception is rethrown.
+- (aatree.core.db-update f opts) Calls db-send and then waits for completion. If :send-update-timeout is specified in opts, then a timeout will occur after the given number of milliseconds.
 #### [Yearling Test](https://github.com/laforge49/aatree/blob/master/test/aatree/yearling_test.clj)
 ```
 (ns aatree.yearling-test
