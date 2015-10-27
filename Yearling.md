@@ -7,11 +7,13 @@ Calf is a small database written using lazy aatree structures. So it is very sim
 - (aatree.core.db-send-updater f opts) Uses send to call (f aamap opts) in the context of the database atom where aamap is the old contents of the database and the returned value is the updated contents. If an exception is thrown by f, the stack trace is printed and the exception is rethrown.
 - (aatree.core.db-update f opts) Calls db-send and then waits for completion. If :send-update-timeout is specified in opts, then a timeout will occur after the given number of milliseconds.
 - (aatree.core.db-allocated opts) Returns the number of disk blocks which are either in-use or pending release.
-- (aatree.core.db-allocate opts) Allocates a disk block and returns its position within the file. Callable only while updating the database.
+- (aatree.core.db-allocate opts) Allocates a disk block and returns its position within the file. *Callable only while updating the database.*
 - (aatree.core.db-release-pending opts) Returns an aavector of vectors, where each sub-vector contains:
   1. The time (in milliseconds) when a disk block was released.
-- (aatree.core.db-release block-position opts)
-- (aatree.core.db-process-pending age trans opts)
+  1. The sequence number of the database update which released the disk block. And
+  1. The number of the disk block. (block-position / db-block-size)
+- (aatree.core.db-release block-position opts) Adds a disk block which is no longer in use to the vector of disk blocks that are pending release. *Callable only while updating the database.*
+- (aatree.core.db-process-pending age updates opts) Releases all the pending disk blocks whose release is at least as old as the age given (in milliseconds) and were the release was several updates back, as specified by the updates parameter. *Callable only while updating the database.*
 
 #### [Yearling Test](https://github.com/laforge49/aatree/blob/master/test/aatree/yearling_test.clj)
 ```
