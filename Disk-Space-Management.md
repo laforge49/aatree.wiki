@@ -14,4 +14,4 @@ Available blocks are tracked using the \*allocated\* bit-map. The maximum size o
 
 Release-pending blocks are tracked in the \*release-pending\* aavector. This allows them to be aged before being made available--so that any long-running queries active at the time their release was initiated will have been completed. the assumption then is that there will be a time-limit on long-running queries. Each entry is in turn a vector containing the time of the release in milliseconds, the number of the transaction which performed the release and the position of the block that was released.
 
-The bit-set used to track available blocks and the aamap tracking the release-pending blocks are accessible via dynamic vars, i.e. thread local variables that are only bound during a database update.
+The bit-set used to track available blocks and the aavector tracking the release-pending blocks are accessible via dynamic vars, i.e. thread local variables that are only bound during a database update.
