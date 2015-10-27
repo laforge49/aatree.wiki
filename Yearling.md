@@ -6,6 +6,7 @@ Calf is a small database written using lazy aatree structures. So it is very sim
 - (aatree.core.db-transaction-count opts) Returns the number of updates that have been applied to the database.
 - (aatree.core.db-send-updater f opts) Uses send to call (f aamap opts) in the context of the database atom where aamap is the old contents of the database and the returned value is the updated contents. If an exception is thrown by f, the stack trace is printed and the exception is rethrown.
 - (aatree.core.db-update f opts) Calls db-send and then waits for completion. If :send-update-timeout is specified in opts, then a timeout will occur after the given number of milliseconds.
+
 #### [Yearling Test](https://github.com/laforge49/aatree/blob/master/test/aatree/yearling_test.clj)
 ```
 (ns aatree.yearling-test
