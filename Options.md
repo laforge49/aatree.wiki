@@ -109,3 +109,6 @@ A function used to release a disk block for subsequent, but not immediate, reuse
 
 A function used to free released blocks of a given age for immediate reuse.
 
+#### :byte-length
+
+Returns the size, in bytes, of an aa structure.
