@@ -113,13 +113,17 @@ A function used to free released blocks of a given age for immediate reuse.
 
 A function which returns the size, in bytes, of an aa structure.
 
+#### :node-read
+
+A function to deserialize a node from a byte buffer.
+
 #### :load-vector
 
 A function to load a vector.
 
-#### :node-read
+#### :load-sorted-map
 
-A function to deserialize a node from a byte buffer.
+A function to load a sorted map.
 
 #### :load-sorted-set
 
