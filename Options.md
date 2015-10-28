@@ -117,9 +117,9 @@ A function which returns the size, in bytes, of an aa structure.
 
 A function to load a vector.
 
-#### :load-sorted-map
+#### :node-read
 
-A function to load a sorted map.
+A function to deserialize a node from a byte buffer.
 
 #### :load-sorted-set
 
