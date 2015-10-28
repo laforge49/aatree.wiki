@@ -111,4 +111,16 @@ A function used to free released blocks of a given age for immediate reuse.
 
 #### :byte-length
 
-Returns the size, in bytes, of an aa structure.
+A function which returns the size, in bytes, of an aa structure.
+
+#### :load-vector
+
+A function to load a vector.
+
+#### :load-sorted-map
+
+A function to load a sorted map.
+
+#### :load-sorted-set
+
+A function to load a sorted set.
