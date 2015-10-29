@@ -1,12 +1,13 @@
 Adleer32 is usually good enough as a file checksum, but when it is not there are alternatives. A 256-bit checksum is often prefered as it is faster to calculate than the usual polynomial checksums and offers a high assurance that no corruption has occurred. AATree has 3 functions which support 256-bit checksums:
-- (aatree.core.cs256 ByteBuffer) calculates the 32-byte checksum from the contents of a ByteBuffer and returns it in the form of a BitSet.
-- (aatree.core.put-cs256 ByteBuffer BitSet) Puts the 32-bytes of the checksum in the ByteBuffer.
-- (aatree.core.get-cs256 ByteBuffer) Gets 32 bytes from a ByteBuffer and returns it in the form of a BitSet.
+- (aatree.nodes.cs256 ByteBuffer) calculates the 32-byte checksum from the contents of a ByteBuffer and returns it in the form of a BitSet.
+- (aatree.nodes.put-cs256 ByteBuffer BitSet) Puts the 32-bytes of the checksum in the ByteBuffer.
+- (aatree.nodes.get-cs256 ByteBuffer) Gets 32 bytes from a ByteBuffer and returns it in the form of a BitSet.
 
 #### [Example](https://github.com/laforge49/aatree/blob/master/test/aatree/cs256_example.clj)
 ```
 (ns aatree.cs256-example
-  (:require [aatree.core :refer :all])
+  (:require [aatree.core :refer :all]
+            [aatree.nodes :refer :all])
   (:import (java.nio ByteBuffer)
            (java.io File)))
 
