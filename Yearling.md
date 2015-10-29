@@ -1,4 +1,4 @@
-Calf is a small database written using lazy aatree structures. So it is very similar to the Calf database. Only it provides a facility for managing disk space. Think of Yearling as a framework ready to support [B-trees](https://en.wikipedia.org/wiki/B-tree). The API is a bit long, but many of the functions are the same which work with the Calf database:
+Calf is a small database written using virtual aatree structures by default. It is very similar to the Calf database, only it provides a facility for managing disk space. Think of Yearling as a framework ready to support [B-trees](https://en.wikipedia.org/wiki/B-tree). The API is a bit long, but many of the functions are the same which work with the Calf database:
 - (aatree.yearling.yearling-open file block-size max-db-size) Opens the database. The top-level data structure held by the database is a lazy sorted map. The updated opts map is returned.
 - (aatree.yearling.yearling-open file block-size max-db-size opts) Opens the database. The updated opts map is returned.
 - (aatree.core.db-close opts) Closes the database. The updated opts map is returned.
