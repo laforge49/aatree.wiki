@@ -128,3 +128,7 @@ A function to load a sorted map.
 #### :load-sorted-set
 
 A function to load a sorted set.
+
+#### :as-reference
+
+A function which converts a node into a reference to a disk block.
