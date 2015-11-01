@@ -1,4 +1,4 @@
-[[Sorted Map]] - [[Clojure Sorted Map]], [[Basic Sorted Map]], [[Lazy Sorted Map]]
+[[Sorted Map]] - [[Clojure Sorted Map]], [[Basic Sorted Map]], [[Lazy Sorted Map]], [[Virtual Sorted Map]]
 
 [[Vector]] - [[Clojure Vector]], [[Basic Vector]], [[Lazy Vector]]
 
