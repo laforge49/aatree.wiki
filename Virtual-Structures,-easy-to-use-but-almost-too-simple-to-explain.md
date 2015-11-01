@@ -8,3 +8,11 @@ First, you do need to open and close the database:
   .
   (db-close opts)
 ```
+Between the open and the close, you can do queries and updates, like this:
+```
+  (println (db-get-sorted-map opts)); -> {}
+  (db-update (fn [aamap opts]
+               (assoc aamap :me "Hello world!"))
+             opts)
+  (println (db-get-sorted-map opts)); -> {:me Hello world!}
+```
