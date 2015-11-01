@@ -13,7 +13,7 @@ Calf is a small database written using virtual aatree structures by default. It 
   1. The sequence number of the database update which released the disk block. And
   1. The number of the disk block. (block-position / db-block-size)
 - (aatree.core.db-release block-position opts) Adds a disk block which is no longer in use to the vector of disk blocks that are pending release. *Callable only while updating the database.*
-- (aatree.core.db-process-pending age updates opts) Releases all the pending disk blocks whose release is at least as old as the age given (in milliseconds) and were the release was several updates back, as specified by the updates parameter. *Callable only while updating the database.*
+- (aatree.core.db-process-pending age updates opts) Releases all the pending disk blocks whose release is at least as old as the age given (in milliseconds) and were the release was several updates back, as specified by the updates parameter. This function is called at the beginning of each update operation. *Callable only while updating the database.*
 
 #### [Yearling Test](https://github.com/laforge49/aatree/blob/master/test/aatree/yearling_test.clj)
 ```
@@ -28,7 +28,8 @@ Calf is a small database written using virtual aatree structures by default. It 
 (deftest yearling
   (.delete (File. "yearling-test.yearling"))
 
-  (let [opts (yearling-open (File. "yearling-test.yearling") 10000 100000)
+  (let [opts (yearling-open (File. "yearling-test.yearling") 10000 100000
+                            {:db-pending-age 99})
         _ (is (= (db-transaction-count opts) 2))
         aamap (db-get-sorted-map opts)
         _ (is (= aamap {}))
@@ -51,7 +52,8 @@ Calf is a small database written using virtual aatree structures by default. It 
         _ (is (= (count (db-release-pending opts)) 1))
         _ (db-close opts)])
 
-  (let [opts (yearling-open (File. "yearling-test.yearling") 10000 100000)
+  (let [opts (yearling-open (File. "yearling-test.yearling") 10000 100000
+                            {:db-pending-age 99})
         _ (is (= (db-transaction-count opts) 4))
         aamap (db-get-sorted-map opts)
         _ (is (= aamap {}))
