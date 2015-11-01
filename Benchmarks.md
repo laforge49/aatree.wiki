@@ -23,3 +23,6 @@ Time per complete update: 17 milliseconds.
 (Times will vary depending on the host system used to run the benchmarks.)
 
 ## [Virtual Benchmark](https://github.com/laforge49/aatree/blob/master/test/aatree/virtual_benchmark.clj)
+
+A virtual map with 10,000,000 entries is created in 14 seconds
+using the default block size of 500 KB and the default max db size of 100 GB.
