@@ -38,7 +38,7 @@ A factory function for creating sorted sets.
 
 #### :db-block-size
 
-The size of a database block, in bytes.
+The size of a database block, in bytes. Defaults to 500,000.
 
 #### :db-file-channel
 
@@ -87,7 +87,7 @@ A function which sends an update function and then waits for completion.
 
 #### :max-db-size
 
-Upper limit on the size of the database file.
+Upper limit on the size of the database file. Defaults to 100,000,000,000.
 
 #### :db-allocated
 
