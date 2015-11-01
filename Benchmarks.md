@@ -21,3 +21,5 @@ Time to deserialize/update/reserialize  1,000 times = 17 seconds.
 Time per complete update: 17 milliseconds.
 
 (Times will vary depending on the host system used to run the benchmarks.)
+
+## [Virtual Benchmark](https://github.com/laforge49/aatree/blob/master/test/aatree/virtual_benchmark.clj)
