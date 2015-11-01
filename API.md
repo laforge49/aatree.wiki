@@ -6,6 +6,6 @@
 
 [[CountedSequence]]
 
-Databases - [[Calf]] [[Yearling]]
+Databases - [[Calf]], [[Yearling]]
 
 [[Options]]
