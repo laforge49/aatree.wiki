@@ -85,6 +85,14 @@ A function to send an update function to the database actor.
 
 A function which sends an update function and then waits for completion.
 
+#### :db-node-cache-hit
+
+A function to record a hit.
+
+#### :db-node-cache-miss
+
+A function to record a miss.
+
 #### :max-db-size
 
 Upper limit on the size of the database file. Defaults to 100,000,000,000.
