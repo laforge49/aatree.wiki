@@ -85,6 +85,10 @@ A function to send an update function to the database actor.
 
 A function which sends an update function and then waits for completion.
 
+#### :db-node-cache-size
+
+The size of the node cache.
+
 #### :db-node-cache-hit
 
 A function to record a hit.
