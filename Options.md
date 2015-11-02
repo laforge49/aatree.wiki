@@ -119,6 +119,10 @@ Defaults to 0.
 The number of updates which must be processed before a released block can be made available for reuse.
 Defaults to 2.
 
+#### :db-new-node-id
+
+A function which generates a unique durable node id.
+
 #### :byte-length
 
 A function which returns the size, in bytes, of an aa structure.
