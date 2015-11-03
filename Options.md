@@ -101,6 +101,14 @@ A function to record a hit.
 
 A function to record a miss.
 
+#### :db-node-cache-lookup
+
+A function to fetch a value from the cache.
+
+#### :db-node-cache-evict
+
+A function to remove a value from the cache.
+
 #### :max-db-size
 
 Upper limit on the size of the database file. Defaults to 100,000,000,000.
