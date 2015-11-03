@@ -87,7 +87,11 @@ A function which sends an update function and then waits for completion.
 
 #### :db-node-cache-size
 
-The size of the node cache.
+The size of the node cache. Default value is 10,000.
+
+#### :db-node-cache-atom
+
+The atom holding the node cache.
 
 #### :db-node-cache-hit
 
