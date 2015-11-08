@@ -25,4 +25,4 @@ Time per complete update: 17 milliseconds.
 A virtual map with 100,000 entries is created in 4 seconds
 using the default block size of 500 KB and the default max db size of 100 GB.
 
-Sequencing through all 10,000 entries takes 1 seconds.
+Sequencing through all 100,000 entries takes 1 second.
