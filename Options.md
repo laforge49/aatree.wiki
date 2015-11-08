@@ -85,30 +85,6 @@ A function to send an update function to the database actor.
 
 A function which sends an update function and then waits for completion.
 
-#### :db-node-cache-size
-
-The size of the node cache. Default value is 10,000.
-
-#### :db-node-cache-atom
-
-The atom holding the node cache.
-
-#### :db-node-cache-hit
-
-A function to record a hit.
-
-#### :db-node-cache-miss
-
-A function to record a miss.
-
-#### :db-node-cache-lookup
-
-A function to fetch a value from the cache.
-
-#### :db-node-cache-evict
-
-A function to remove a value from the cache.
-
 #### :max-db-size
 
 Upper limit on the size of the database file. Defaults to 100,000,000,000.
