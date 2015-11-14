@@ -18,13 +18,5 @@ Between the open and the close, you can do queries and updates, like this:
              opts)
   (println (db-get-sorted-map opts)); -> {:me Hello world!, :v 0 1 2}
 ```
-Note that [1 2 3] is an ordinary Clojure vector.
-
-Now lets make things complicated. Lets say you want to add a vector that has a million entries. 
-You will want to use a virtual vector instead of a regular vector, just because it is so big. 
-This is how you could do it:
-```
-  (db-update (fn [aamap opts]
-               (assoc aamap :big-v (reduce conj (new-vector opts) (range 1000000)))
-             opts)
+Note that [1 2 3] started life as an ordinary Clojure vector, but is converted to a virtual vector when it is added to the database. This transparent transcription into virtual forms occurs recursively so long as the structure is a sorted map, sorted set or vector, and its container is (or is converted to) a virtual sorted map or virtual vector.
 ```
