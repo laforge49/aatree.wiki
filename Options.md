@@ -2,6 +2,8 @@
 
 The opts map is specified when creating a data structure or loading it, and is used to govern a number of different behaviors. Note that the opts map is NOT serialized, so generally the same opts map should be specified for both creation and loading.
 
+The function (aatree.core.aa-opts aa) returns the opts map that an aa structure is bound to.
+
 #### :comparator
 
 Sorted structures are, by default, sorted in native order using clojure.lang.RT/DEFAULT_COMPARATOR. This can be overridden with a java.util.Comparator passed in the opts map with the :comparator key. The effect is similar to the comparator parameter when calling [sorted-map-by](https://clojuredocs.org/clojure.core/sorted-map-by).
