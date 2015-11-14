@@ -73,3 +73,8 @@ With so many different implementations of sorted-map, sorted-set and vector, thi
 (println (class (transcribe basic-map (standard-opts))))
 ; -> clojure.lang.PersistentTreeMap
 ```
+
+#### Moving Data between Databases
+Another potential complication occurs when moving data between aatree databases, as virtual aa structures are tied to the database that contains them. But this is handled transparently through transcription when an aa database is updated with data from a different database.
+
+[Example]
