@@ -14,7 +14,7 @@ When configured with aatree.core.basic-opts, the [[Sorted Map]] created by the a
 (def bm1 (conj (new-sorted-map opts) {:dog "Jack" :cat "Sammy" :rabbit "Henry"}))
 (println bm1); -> {:cat Sammy, :dog Jack, :rabbit Henry}
 
-(println (nth bm1 1)); [:dog Jack]
+(println (nth bm1 1)); -> [:dog Jack]
 
 (println (rseq bm1)); -> ([:rabbit Henry] [:dog Jack] [:cat Sammy])
 ```
