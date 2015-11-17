@@ -1,8 +1,20 @@
 [[API]]
 
-The opts map is specified when creating a data structure or loading it, and is used to govern a number of different behaviors. Note that the opts map is NOT serialized, so generally the same opts map should be specified for both creation and loading.
+The options map is used for deserializing EDN data, configuring AATree structures and databases. Note that the opts map is NOT serialized, so generally the same opts map should be specified for both creation and loading.
 
-The function (aatree.core.aa-opts aa) returns the opts map that an aa structure is bound to.
+### Read String Options
+
+#### :readers
+
+Use the :readers key to specify a map of tag symbols to data-reader functions to be considered before default-data-readers. When not supplied, only the default-data-readers will be used. This is used when deserializing the contents of a lazy data structure. (A [read-string](https://clojuredocs.org/clojure.core/read-string) option.)
+
+#### :default 
+
+Use the :default key to specify a function of two args that will, if present and no reader is found for a tag, be called with the tag and the value. This is used when deserializing the contents of a lazy data structure. (A [read-string](https://clojuredocs.org/clojure.core/read-string) option.)
+
+### AATree Structure Options
+
+The function (aatree.core.aa-opts aa) returns the options map that an aa structure is bound to.
 
 #### :comparator
 
@@ -13,14 +25,6 @@ Only one comparator can be specified, even when nesting sorted structures within
 #### :factory-registry
 
 Serialization and deserialization are controlled by a registry of factories. The default registry is aatree.lazy-nodes.default-factory-registry. This can be overridden with an aatree.lazy-nodes.factory-registry passed in the opts map with the :factory-registry key. This is an advanced feature requiring a good understanding of aatree-lazy-nodes.
-
-#### :readers
-
-Use the :readers key to specify a map of tag symbols to data-reader functions to be considered before default-data-readers. When not supplied, only the default-data-readers will be used. This is used when deserializing the contents of a lazy data structure. (A [read-string](https://clojuredocs.org/clojure.core/read-string) option.)
-
-#### :default 
-
-Use the :default key to specify a function of two args that will, if present and no reader is found for a tag, be called with the tag and the value. This is used when deserializing the contents of a lazy data structure. (A [read-string](https://clojuredocs.org/clojure.core/read-string) option.)
 
 #### :aacontext
 
@@ -37,6 +41,32 @@ A factory function for creating vectors.
 #### :new-sorted-set
 
 A factory function for creating sorted sets.
+
+#### :byte-length
+
+A function which returns the size, in bytes, of an aa structure.
+
+#### :node-read
+
+A function to deserialize a node from a byte buffer.
+
+#### :load-vector
+
+A function to load a vector.
+
+#### :load-sorted-map
+
+A function to load a sorted map.
+
+#### :load-sorted-set
+
+A function to load a sorted set.
+
+#### :as-reference
+
+A function which converts a node into a reference to a disk block.
+
+### Database Options
 
 #### :db-block-size
 
@@ -124,27 +154,3 @@ Defaults to 2.
 #### :db-new-node-id
 
 A function which generates a unique durable node id.
-
-#### :byte-length
-
-A function which returns the size, in bytes, of an aa structure.
-
-#### :node-read
-
-A function to deserialize a node from a byte buffer.
-
-#### :load-vector
-
-A function to load a vector.
-
-#### :load-sorted-map
-
-A function to load a sorted map.
-
-#### :load-sorted-set
-
-A function to load a sorted set.
-
-#### :as-reference
-
-A function which converts a node into a reference to a disk block.
