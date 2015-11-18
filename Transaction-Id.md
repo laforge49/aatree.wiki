@@ -6,7 +6,7 @@ But we can make a few assumptions that might simplify things. For example, a res
 ```
 (+ (bit-shift-left (System/currentTimeMillis)) count)
 ```
-Where count is a counter that is reset every millisecond.
+Where count is a counter that is reset every millisecond. Now all we need is an atom to ensure thread safety and perhaps a Thread/yield to guarantee that there can never be more than a thousand timestamps issued in any given millisecond.
 
 [Code](https://github.com/laforge49/aatree/blob/master/src/aatree/unique_timestamp.clj),
 [Test-code](https://github.com/laforge49/aatree/blob/master/test/aatree/unique_timestamp_test.clj)
