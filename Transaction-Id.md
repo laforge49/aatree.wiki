@@ -8,5 +8,5 @@ But we can make a few assumptions that might simplify things. For example, a res
 ```
 Where count is a counter that is reset every millisecond.
 
-[Code](https://github.com/laforge49/aatree/blob/master/src/aatree/unique_timestamp.clj)
+[Code](https://github.com/laforge49/aatree/blob/master/src/aatree/unique_timestamp.clj),
 [Test-code](https://github.com/laforge49/aatree/blob/master/test/aatree/unique_timestamp_test.clj)
