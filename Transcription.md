@@ -1,6 +1,6 @@
 [[API]]
 
-With so many different implementations of sorted-map, sorted-set and vector, things could get messy. But the function (aatree.core.transcribe val opts) can be used to convert trees using one implementation to trees that use a different implementation. Even nicer, transcription is invoked transparently when adding structures to an aa structure with a different implementation.
+With so many different implementations of map, set and vector, things could get messy. But the function (aatree.core.transcribe val opts) can be used to convert trees using one implementation to trees that use a different implementation. Even nicer, transcription is invoked transparently when adding structures to an aa structure with a different implementation.
 
 #### [Examples](https://github.com/laforge49/aatree/blob/master/test/aatree/transcribe_examples.clj)
 ```
@@ -33,26 +33,22 @@ With so many different implementations of sorted-map, sorted-set and vector, thi
 ; Top-level conversion
 (println (class (transcribe [] (basic-opts))))
 ; -> aatree.AAVector
-(println (class (transcribe (transcribe [] (basic-opts)) 
+(println (class (transcribe (transcribe [] (basic-opts))
                             (standard-opts))))
 ; -> clojure.lang.PersistentVector
 (println (class (transcribe (sorted-map) (basic-opts))))
 ; -> clojure.lang.aatree.AAMap
-(println (class (transcribe (transcribe (sorted-map) (basic-opts)) 
+(println (class (transcribe (transcribe (sorted-map) (basic-opts))
                             (standard-opts))))
 ; -> clojure.lang.PersistentTreeMap
 (println (class (transcribe (sorted-set) (basic-opts))))
 ; -> clojure.lang.aatree.AASet
-(println (class (transcribe (transcribe (sorted-set) (basic-opts)) 
+(println (class (transcribe (transcribe (sorted-set) (basic-opts))
                             (standard-opts))))
 ; -> clojure.lang.PersistentTreeSet
 (println)
 
 ; No conversion of unrecognized structures
-(println (class {}))
-; -> clojure.lang.PersistentArrayMap
-(println (class (transcribe {} (basic-opts))))
-; -> clojure.lang.PersistentArrayMap
 (println (class (list)))
 ; -> clojure.lang.PersistentList$EmptyList
 (println (class (transcribe (list) (basic-opts))))
@@ -66,7 +62,7 @@ With so many different implementations of sorted-map, sorted-set and vector, thi
 ; -> aatree.AAVector
 (println (class (transcribe basic-vec (standard-opts))))
 ; -> clojure.lang.PersistentVector
-(def std-map (conj (sorted-map) [:m (sorted-map)]))
+(def std-map (conj (sorted-map) [:m {}]))
 (def basic-map (transcribe std-map (basic-opts)))
 (println (class (basic-map :m)))
 ; -> aatree.AAMap
