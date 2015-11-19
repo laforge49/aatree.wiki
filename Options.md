@@ -2,9 +2,10 @@
 
 The options map is used for deserializing EDN data, configuring AATree structures and databases. Note that the opts map is NOT serialized, so generally the same opts map should be specified for both creation and loading.
 
-* [Read String](#read-string-options)
-* [AATree Structure](#aatree-structure-options)
-* [Calf Database](#calf-database-options)
+* [Read String Options](#read-string-options)
+* [AATree Structure Options](#aatree-structure-options)
+* [Calf Database Options](#calf-database-options)
+* [Yearling Database Options](#yearling-database-options)
 
 ---
 
