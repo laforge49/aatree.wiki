@@ -66,7 +66,58 @@ A function to load a sorted set.
 
 A function which converts a node into a reference to a disk block.
 
-### Database Options
+### Calf Database Options
+
+#### :db-block-size
+
+The size of a database block, in bytes. Defaults to 500,000.
+
+#### :db-file-channel
+
+The open FileChannel used by the database.
+
+#### :db-agent
+
+The [agent](http://clojure.github.io/clojure/clojure.core-api.html#clojure.core/agent)
+used to manage database updates.
+
+#### :send-update-timeout
+
+The timeout value, in milliseconds, passed to 
+[await-for](http://clojure.github.io/clojure/clojure.core-api.html#clojure.core/await-for)
+when waiting for the completion of a database update. But if no timeout value is given, then
+[await](http://clojure.github.io/clojure/clojure.core-api.html#clojure.core/await)
+is used instead.
+
+#### :db-file
+
+The File object naming the database file.
+
+#### :db-agent-options
+
+A vector of options to be used when creating the db agent. If not present, an empty vector is used.
+
+#### :db-close
+
+The function to close calf.
+
+#### :db-get-sorted-map
+
+The function to get the aamap held by the database.
+
+#### :db-transaction-count
+
+The function to get the number of updates that have been applied to the database.
+
+#### :db-send
+
+A function to send an update function to the database actor.
+
+#### :db-update
+
+A function which sends an update function and then waits for completion.
+
+### Yearling Database Options
 
 #### :db-block-size
 
