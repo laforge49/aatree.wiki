@@ -14,6 +14,8 @@ Use the :readers key to specify a map of tag symbols to data-reader functions to
 
 Use the :default key to specify a function of two args that will, if present and no reader is found for a tag, be called with the tag and the value. This is used when deserializing the contents of a lazy data structure. (A [read-string](https://clojuredocs.org/clojure.core/read-string) option.)
 
+---
+
 ### AATree Structure Options
 
 The function (aatree.core.aa-opts aa) returns the options map that an aa structure is bound to.
@@ -68,6 +70,8 @@ A function to load a sorted set.
 
 A function which converts a node into a reference to a disk block.
 
+---
+
 ### Calf Database Options
 
 #### :db-block-size
@@ -118,6 +122,8 @@ A function to send an update function to the database actor.
 #### :db-update
 
 A function which sends an update function and then waits for completion.
+
+---
 
 ### Yearling Database Options
 
