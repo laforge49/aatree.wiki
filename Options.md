@@ -80,6 +80,26 @@ A function which converts a node into a reference to a disk block.
 
 ### Db-file Options
 
+#### :db-block-size
+
+The size of a database block, in bytes. Defaults to 500,000.
+
+#### :db-file-channel
+
+The open FileChannel used by the database.
+
+#### :db-file
+
+The File object naming the database file.
+
+#### :db-close
+
+The function to close calf.
+
+#### :db-file-empty?
+
+Returns true if the file is empty.
+
 ---
 
 ### Calf Database Options
