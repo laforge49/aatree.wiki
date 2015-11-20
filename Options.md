@@ -96,17 +96,25 @@ The function to close calf.
 
 Returns true if the file is empty.
 
+#### :db-file-read
+
+A function to read from the file.
+
+#### :db-file-write
+
+A function to write to the file.
+
+#### :db-file-write-root
+
+A function which does a force/write/force to the file.
+
+#### :db-file-force
+
+A function which forces write completion.
+
 ---
 
 ### Calf Database Options
-
-#### :db-block-size
-
-The size of a database block, in bytes. Defaults to 500,000.
-
-#### :db-file-channel
-
-The open FileChannel used by the database.
 
 #### :db-agent
 
@@ -121,17 +129,9 @@ when waiting for the completion of a database update. But if no timeout value is
 [await](http://clojure.github.io/clojure/clojure.core-api.html#clojure.core/await)
 is used instead.
 
-#### :db-file
-
-The File object naming the database file.
-
 #### :db-agent-options
 
 A vector of options to be used when creating the db agent. If not present, an empty vector is used.
-
-#### :db-close
-
-The function to close calf.
 
 #### :db-get-sorted-map
 
@@ -153,14 +153,6 @@ A function which sends an update function and then waits for completion.
 
 ### Yearling Database Options
 
-#### :db-block-size
-
-The size of a database block, in bytes. Defaults to 500,000.
-
-#### :db-file-channel
-
-The open FileChannel used by the database.
-
 #### :db-agent
 
 The [agent](http://clojure.github.io/clojure/clojure.core-api.html#clojure.core/agent)
@@ -174,17 +166,9 @@ when waiting for the completion of a database update. But if no timeout value is
 [await](http://clojure.github.io/clojure/clojure.core-api.html#clojure.core/await)
 is used instead.
 
-#### :db-file
-
-The File object naming the database file.
-
 #### :db-agent-options
 
 A vector of options to be used when creating the db agent. If not present, an empty vector is used.
-
-#### :db-close
-
-The function to close calf.
 
 #### :db-get-sorted-map
 
