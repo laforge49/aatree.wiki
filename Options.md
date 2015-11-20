@@ -4,6 +4,7 @@ The options map is used for deserializing EDN data, configuring AATree structure
 
 * [Read String Options](#read-string-options)
 * [AATree Structure Options](#aatree-structure-options)
+* [Db-file Options](#db-file-options)
 * [Calf Database Options](#calf-database-options)
 * [Yearling Database Options](#yearling-database-options)
 
@@ -74,6 +75,10 @@ A function to load a sorted set.
 #### :as-reference
 
 A function which converts a node into a reference to a disk block.
+
+---
+
+### Db-file Options
 
 ---
 
