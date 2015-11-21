@@ -6,7 +6,7 @@
 
 [[CountedSequence]]
 
-Databases - [[Db-file]], [[Calf]], [[Yearling]]
+Databases - [[Db File]], [[Calf]], [[Yearling]]
 
 [[Options]]
 
