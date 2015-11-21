@@ -9,7 +9,7 @@ associated with the :db-file key.
 The following functions are also supported by db-file:
 ```
 (aatree.core.db-close opts)
-(aatree.core.db-read opts byte-buffer position)
+(aatree.core.db-read byte-buffer position opts)
 ```
 
 See also [Db-file Options](Options#db-file-options).
