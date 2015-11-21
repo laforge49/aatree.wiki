@@ -80,6 +80,8 @@ A function which converts a node into a reference to a disk block.
 
 ### Db-file Options
 
+These are the options defined by [[Db File]]:
+
 #### :db-file-channel
 
 The open FileChannel used by the database.
