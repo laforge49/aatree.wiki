@@ -9,7 +9,11 @@ associated with the :db-file key.
 The following functions are also supported by db-file:
 ```
 (aatree.core.db-close opts)
-(aatree.core.db-read byte-buffer position opts)
+(aatree.core.db-file-empty? opts)
+(aatree.core.db-file-force opts)
+(aatree.core.db-file-read byte-buffer position opts)
+(aatree.core.db-file-write byte-buffer position opts)
+(aatree.core.db-file-write-root byte-buffer position opts)
 ```
 
 See also [Db-file Options](Options#db-file-options).
