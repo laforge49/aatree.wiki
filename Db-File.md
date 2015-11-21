@@ -1,0 +1,1 @@
+Db file is a simple mixin that provides file access.
