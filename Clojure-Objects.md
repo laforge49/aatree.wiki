@@ -56,7 +56,6 @@ Bill
          opts (assoc opts
                 :db-file-force
                 (fn []
-                  (.force file-channel true)))
-         ]
+                  (.force file-channel true)))]
      opts)))
 ```
