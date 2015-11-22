@@ -1,3 +1,5 @@
+[[API]]
+
 Db file is an options mixin that provides file access. Here are the functions to add this mixin to an option map:
 ```
 (aatree.db-file file opts)
