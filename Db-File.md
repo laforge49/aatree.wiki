@@ -1,6 +1,8 @@
 [[API]]
 
-Db file is an options mixin that provides file access. Here are the functions to add this mixin to an option map:
+Db file is an options mixin that provides file access. It builds on the [[Closer]] mixin.
+
+Here are the functions to add this mixin to an option map:
 ```
 (aatree.db-file file opts)
 (aatree.db-file opts)
@@ -10,7 +12,6 @@ associated with the :db-file key.
 
 The following functions are also supported by db-file:
 ```
-(aatree.core.db-close opts)
 (aatree.core.db-file-empty? opts)
 (aatree.core.db-file-force opts)
 (aatree.core.db-file-read byte-buffer position opts)
