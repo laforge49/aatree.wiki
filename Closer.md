@@ -11,6 +11,8 @@ The on-close function pushes f onto the close function stack, adds the stack to 
 ```
 The do-close function calls the close functions in the reverse of the order they were added to the stack. Close functions will only be called once for each occurrence on the close stack. And if a close function throws an exception it will be caught and logged but otherwise ignored.
 
+See also [Closer Options](Options#closer-options).
+
 ### [Test](https://github.com/laforge49/aatree/blob/master/test/aatree/closer_test.clj)
 ```
 (ns aatree.closer-test
