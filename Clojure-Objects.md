@@ -6,6 +6,8 @@ I found clojure components to be inspirational. But as light-weight as they are,
 
 Below is what I am calling a Clojure Object. Like a Java object, the map holds both data and methods (closures). Note that, because we are using closures, local data can be accessed without having to be put in the map. For example, the file-channel variable is not accessed via the map and need not have been added to the map.
 
+Of course, as soon as you have a close method, you need to ensure that the method gets called when appropriate. So there needs to be something that tracks the close methods of the various mixins. Application logic can then call close without worrying about what mixins have been used. This is all handled by the [[Closer]] mixin.
+
 Bill
 ```
 (ns aatree.db-file
