@@ -161,6 +161,8 @@ A function which sends an update function and then waits for completion.
 
 ### Calf Database Options
 
+These are the options defined by the [[Calf]] database.
+
 #### :db-updater
 
 The function which updates the database.
@@ -176,6 +178,8 @@ The function to get the number of updates that have been applied to the database
 ---
 
 ### Yearling Database Options
+
+These are the options defined by the [[Yearling]] database.
 
 #### :db-updater
 
