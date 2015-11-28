@@ -1,6 +1,6 @@
 [[API]]
 
-Yearling is a database written using virtual aatree structures by default. It is very similar to the [[Calf]] database, only it provides a facility for managing disk space--which those virtual data structures require. Think of Yearling as a framework ready to support things like [B-trees](https://en.wikipedia.org/wiki/B-tree). The API is a bit long, but many of the functions are the same which work with the Calf database:
+Yearling is a database written using virtual aatree structures, [[Closer]], [[Db File]] and [[Db Agent]]. It is very similar to the [[Calf]] database, only it provides a facility for managing disk space--which those virtual data structures require. Think of Yearling as a framework ready to support things like [B-trees](https://en.wikipedia.org/wiki/B-tree). The API is a bit long, but many of the functions are the same which work with the Calf database:
 - (aatree.yearling.yearling-open file) Opens the database. The top-level data structure held by the database is a lazy sorted map. The updated opts map is returned.
 - (aatree.yearling.yearling-open file opts) Opens the database. The updated opts map is returned.
 - (aatree.core.db-get-sorted-map opts) Returns the sorted aamap held by the database.
