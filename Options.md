@@ -81,7 +81,7 @@ A function which converts a node into a reference to a disk block.
 
 ### Closer Options
 
-These are the options defined by [[Closer]]:
+These are the options defined by the [[Closer]] trait:
 
 #### :closer-fsa
 
