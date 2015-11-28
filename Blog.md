@@ -1,5 +1,5 @@
 * [[Ultralight Components]]
 * [[Clojure Objects]]
 * [[Towards Greater Code Reuse]]
-* [[Immutable Value, Mutable Form]]
 * [[Virtual Structures, easy to use but almost too simple to explain]]
+* [[Immutable Value, Mutable Form]]
