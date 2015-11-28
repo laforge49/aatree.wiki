@@ -6,6 +6,7 @@ The options map is used for deserializing EDN data, configuring AATree structure
 * [AATree Structure Options](#aatree-structure-options)
 * [Closer Options](#closer-options)
 * [Db-file Options](#db-file-options)
+* [Db-agent Options](#db-agent-options)
 * [Calf Database Options](#calf-database-options)
 * [Yearling Database Options](#yearling-database-options)
 
@@ -120,6 +121,12 @@ A function which does a force/write/force to the file.
 #### :db-file-force
 
 A function which forces write completion.
+
+---
+
+### Db-agent Options
+
+These are the options defined by the [[Db Agent]] component:
 
 ---
 
