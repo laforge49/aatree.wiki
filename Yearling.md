@@ -3,11 +3,8 @@
 Yearling is a database written using virtual aatree structures by default. It is very similar to the [[Calf]] database, only it provides a facility for managing disk space--which those virtual data structures require. Think of Yearling as a framework ready to support things like [B-trees](https://en.wikipedia.org/wiki/B-tree). The API is a bit long, but many of the functions are the same which work with the Calf database:
 - (aatree.yearling.yearling-open file) Opens the database. The top-level data structure held by the database is a lazy sorted map. The updated opts map is returned.
 - (aatree.yearling.yearling-open file opts) Opens the database. The updated opts map is returned.
-- (aatree.core.db-close opts) Closes the database. The updated opts map is returned.
 - (aatree.core.db-get-sorted-map opts) Returns the sorted aamap held by the database.
 - (aatree.core.db-transaction-count opts) Returns the number of updates that have been applied to the database.
-- (aatree.core.db-send-updater f opts) Uses send to call (f aamap opts) in the context of the database atom where aamap is the old contents of the database and the returned value is the updated contents. If an exception is thrown by f, the stack trace is printed and the exception is rethrown.
-- (aatree.core.db-update f opts) Calls db-send and then waits for completion. If :send-update-timeout is specified in opts, then a timeout will occur after the given number of milliseconds.
 - (aatree.core.db-allocated opts) Returns the number of disk blocks which are either in-use or pending release.
 - (aatree.core.db-allocate opts) Allocates a disk block and returns its position within the file. *Callable only while updating the database.*
 - (aatree.core.db-release-pending opts) Returns an aavector of vectors, where each sub-vector contains:
