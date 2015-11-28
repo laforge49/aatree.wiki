@@ -128,9 +128,9 @@ A function which forces write completion.
 
 These are the options defined by the [[Db Agent]] component:
 
----
+#### :create-db-chan
 
-### Calf Database Options
+Creates the db agent.
 
 #### :db-agent
 
@@ -149,14 +149,6 @@ is used instead.
 
 A vector of options to be used when creating the db agent. If not present, an empty vector is used.
 
-#### :db-get-sorted-map
-
-The function to get the aamap held by the database.
-
-#### :db-transaction-count
-
-The function to get the number of updates that have been applied to the database.
-
 #### :db-send
 
 A function to send an update function to the database actor.
@@ -164,27 +156,30 @@ A function to send an update function to the database actor.
 #### :db-update
 
 A function which sends an update function and then waits for completion.
+
+---
+
+### Calf Database Options
+
+#### :db-updater
+
+The function which updates the database.
+
+#### :db-get-sorted-map
+
+The function to get the aamap held by the database.
+
+#### :db-transaction-count
+
+The function to get the number of updates that have been applied to the database.
 
 ---
 
 ### Yearling Database Options
 
-#### :db-agent
+#### :db-updater
 
-The [agent](http://clojure.github.io/clojure/clojure.core-api.html#clojure.core/agent)
-used to manage database updates.
-
-#### :send-update-timeout
-
-The timeout value, in milliseconds, passed to 
-[await-for](http://clojure.github.io/clojure/clojure.core-api.html#clojure.core/await-for)
-when waiting for the completion of a database update. But if no timeout value is given, then
-[await](http://clojure.github.io/clojure/clojure.core-api.html#clojure.core/await)
-is used instead.
-
-#### :db-agent-options
-
-A vector of options to be used when creating the db agent. If not present, an empty vector is used.
+The function which updates the database.
 
 #### :db-get-sorted-map
 
@@ -193,14 +188,6 @@ The function to get the aamap held by the database.
 #### :db-transaction-count
 
 The function to get the number of updates that have been applied to the database.
-
-#### :db-send
-
-A function to send an update function to the database actor.
-
-#### :db-update
-
-A function which sends an update function and then waits for completion.
 
 #### :max-db-size
 
