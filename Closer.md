@@ -2,10 +2,11 @@
 
 Closer is an options mixin that manages a stack of close functions. There are two functions:
 ```
-(aatree.closer.on-close f opts)
-(aatree.closer.do-close opts)
+(aatree.closer-trait.on-close this f name)
+(aatree.closer.do-close this)
 ```
-The on-close function pushes f onto the close function stack, adds the stack to opts as needed, and returns the updated options map. Here is the signature of a close function:
+The on-close function pushes f and the name onto the close function stack, adds the stack to opts as needed,
+loggs the open and returns the updated options map. Here is the signature of a close function:
 ```
 (close-me opts)
 ```
