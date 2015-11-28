@@ -81,7 +81,7 @@ A function which converts a node into a reference to a disk block.
 
 ### Closer Options
 
-These are the options defined by the [[Closer]] trait:
+These are the options defined by the [[Closer]] component:
 
 #### :closer-fsa
 
@@ -91,7 +91,7 @@ An atom holding a list of close functions.
 
 ### Db-file Options
 
-These are the options defined by [[Db File]]:
+These are the options defined by the [[Db File]] component:
 
 #### :db-file-channel
 
