@@ -1,8 +1,8 @@
 [[API]]
 
-Db file is an options mixin that provides file access. It builds on the [[Closer]] mixin.
+Db file is a component that provides random file access. It builds on the [[Closer]] component.
 
-Here are the functions to add this mixin to an option map:
+Here are the functions to add this component to an option map:
 ```
 (aatree.db-file file opts)
 (aatree.db-file opts)
