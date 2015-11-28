@@ -5,12 +5,12 @@ Closer is a component that manages a stack of close functions. There are two fun
 (aatree.closer-trait.open-component this name f)
 (aatree.closer.close-components this)
 ```
-The on-close function pushes f and the name onto the close function stack, adds the stack to opts as needed,
+The open-component function pushes f and the name onto the close function stack, adds the stack to opts as needed,
 logs the open and returns the updated options map. Here is the signature of a close function passed to open-component:
 ```
 (close-me this)
 ```
-The do-close function calls the close functions in the reverse of the order they were added to the stack. Close functions will only be called once for each occurrence on the close stack. And if a close function throws an exception it will be caught and logged but otherwise ignored.
+For each item on the stack, the close-components function logs the close and calls the close function. This is done in the reverse of the order they were added to the stack. Close functions will only be called once for each occurrence on the close stack. And if a close function throws an exception it will be caught and logged but otherwise ignored.
 
 See also [Closer Options](Options#closer-options).
 
