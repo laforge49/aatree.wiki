@@ -1,6 +1,6 @@
 [[API]]
 
-Closer is an options mixin that manages a stack of close functions. There are two functions:
+Closer is a component that manages a stack of close functions. There are two functions:
 ```
 (aatree.closer-trait.open-component this name f)
 (aatree.closer.close-components this)
