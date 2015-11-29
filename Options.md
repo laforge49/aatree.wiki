@@ -171,10 +171,6 @@ The function which updates the database.
 
 The function to get the aamap held by the database.
 
-#### :db-transaction-count
-
-The function to get the number of updates that have been applied to the database.
-
 ---
 
 ### Yearling Database Options
@@ -188,10 +184,6 @@ The function which updates the database.
 #### :db-get-sorted-map
 
 The function to get the aamap held by the database.
-
-#### :db-transaction-count
-
-The function to get the number of updates that have been applied to the database.
 
 #### :max-db-size
 
