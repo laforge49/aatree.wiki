@@ -132,6 +132,10 @@ These are the options defined by the [[Db Agent]] component:
 
 Creates the db agent.
 
+#### :db-get-state
+
+Returns the state of the database.
+
 #### :db-agent
 
 The [agent](http://clojure.github.io/clojure/clojure.core-api.html#clojure.core/agent)
