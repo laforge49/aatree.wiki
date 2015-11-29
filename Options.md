@@ -167,10 +167,6 @@ These are the options defined by the [[Calf]] database.
 
 The function which updates the database.
 
-#### :db-get-sorted-map
-
-The function to get the aamap held by the database.
-
 ---
 
 ### Yearling Database Options
@@ -180,10 +176,6 @@ These are the options defined by the [[Yearling]] database.
 #### :db-updater
 
 The function which updates the database.
-
-#### :db-get-sorted-map
-
-The function to get the aamap held by the database.
 
 #### :max-db-size
 
