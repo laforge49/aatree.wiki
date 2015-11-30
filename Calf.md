@@ -9,7 +9,6 @@ Calf uses the following key vectors to organize its contents:
 The API is quite short:
 - (aatree.calf.calf-open file block-size) Opens the database. The top-level data structure held by the database is a lazy sorted map. The updated opts map is returned.
 - (aatree.calf.calf-open this file block-size) Opens the database. The updated options map (this) is returned.
-- (aatree.core.db-transaction-count this) Returns the number of updates that have been applied to the database.
 
 See also [Calf Database Options](Options#calf-database-options).
 
@@ -28,20 +27,20 @@ See also [Calf Database Options](Options#calf-database-options).
   (.delete (File. "calf-test.calf"))
 
   (let [calf (calf-open (File. "calf-test.calf") 10000)
-        _ (is (= (db-transaction-count calf) 2))
-        app-map (db-get-state calf [:uber-map :app-map])
-        _ (is (= app-map nil))
+        db-state (db-get-state calf)
+        _ (is (= (:transaction-count db-state) 2))
+        _ (is (= (get-in db-state [:uber-map :app-map]) nil))
         _ (db-update calf
                      (fn [db db-state]
                        (assoc-in db-state [:uber-map :app-map :fun] "Clojure")))
-        fun (db-get-state calf [:uber-map :app-map :fun])
-        _ (is (= fun "Clojure"))
-        _ (is (= (db-transaction-count calf) 3))
+        db-state (db-get-state calf)
+        _ (is (= (get-in db-state [:uber-map :app-map :fun]) "Clojure"))
+        _ (is (= (:transaction-count db-state) 3))
         _ (close-components calf)])
 
   (let [calf (calf-open (File. "calf-test.calf") 10000)
-        _ (is (= (db-transaction-count calf) 3))
-        fun (db-get-state calf [:uber-map :app-map :fun])
-        _ (is (= fun "Clojure"))
+        db-state (db-get-state calf)
+        _ (is (= (:transaction-count db-state) 3))
+        _ (is (= (get-in db-state [:uber-map :app-map :fun]) "Clojure"))
         _ (close-components calf)]))
 ```
