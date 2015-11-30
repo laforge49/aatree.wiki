@@ -171,6 +171,10 @@ These are the options defined by the [[Calf]] database.
 
 The function which updates the database.
 
+#### :db-block-size
+
+The size of a block.
+
 ---
 
 ### Yearling Database Options
@@ -184,6 +188,10 @@ The function which updates the database.
 #### :max-db-size
 
 Upper limit on the size of the database file. Defaults to 100,000,000,000.
+
+#### :db-block-size
+
+The size of a block.
 
 #### :db-allocated
 
