@@ -92,18 +92,18 @@ Another potential complication occurs when moving data between aatree databases,
         yearling-a (yearling-open file-a)
         yearling-b (yearling-open file-b)
         _ (db-update yearling-a
-                     (fn [db aamap]
-                       (assoc aamap :v [1 2 3])))
-        va (:v (db-get-sorted-map yearling-a))
+                     (fn [db db-state]
+                       (assoc-in db-state [:uber-map :app-map :v] [1 2 3])))
+        va (db-get-state yearling-a [:uber-map :app-map :v])
         _ (is (= "aatree.AAVector" (.getName (class va))))
         va-opts (aa-opts va)
         ^File va-file (:db-file va-opts)
         va-file-name (.toString va-file)
         _ (is (= va-file-name (.toString file-a)))
         _ (db-update yearling-b
-                     (fn [db aamap]
-                       (assoc aamap :v va)))
-        vb (:v (db-get-sorted-map yearling-b))
+                     (fn [db db-state]
+                       (assoc-in db-state [:uber-map :app-map :v] va)))
+        vb (db-get-state yearling-b [:uber-map :app-map :v])
         _ (is (= "aatree.AAVector" (.getName (class vb))))
         vb-opts (aa-opts vb)
         ^File vb-file (:db-file vb-opts)
