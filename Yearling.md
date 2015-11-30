@@ -4,6 +4,7 @@ Yearling is a database written using virtual aatree structures, [[Closer]], [[Db
 
 Yearling uses the following key vectors to organize its contents:
 - [:transaction-count] The number of times the database has been updated. Which block is written to on completion of a database update depends on whether the transaction count is odd or even.
+- [:last-node-id] The last node value id assigned to a virtual node.
 - [:uber-map :release-pending] A vector of vectors, where each sub-vector contains:
   1. The time (in milliseconds) when a disk block was released.
   1. The sequence number of the database update which released the disk block. (the transaction count) And
