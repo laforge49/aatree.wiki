@@ -20,6 +20,7 @@ See also [Yearling Database Options](Options#yearling-database-options).
 ```
 (ns aatree.yearling-test
   (:require [clojure.test :refer :all]
+            [medley.core :refer :all]
             [aatree.core :refer :all]
             [aatree.yearling :refer :all]
             [aatree.closer-trait :refer :all])
@@ -35,11 +36,11 @@ See also [Yearling Database Options](Options#yearling-database-options).
         yearling (yearling-open yearling (File. "yearling-test.yearling"))
         _ (is (= (db-transaction-count yearling) 2))
         aamap (db-get-sorted-map yearling)
-        _ (is (= aamap {}))
+        _ (is (= aamap nil))
         _ (db-update
             yearling
-            (fn [db aamap]
-              (assoc aamap :block (db-allocate db))))
+            (fn [db db-state]
+              (assoc-in db-state [:uber-map :app-map :block] (db-allocate db))))
         aamap (db-get-sorted-map yearling)
         _ (is (= aamap {:block 20000}))
         _ (is (= (db-transaction-count yearling) 3))
@@ -47,13 +48,13 @@ See also [Yearling Database Options](Options#yearling-database-options).
         _ (is (= (count (db-release-pending yearling)) 0))
         _ (db-update
             yearling
-            (fn [db aamap]
+            (fn [db db-state]
               (println "new node id" ((:db-new-node-id db)))
               (db-release db (:block aamap))
-              (dissoc aamap :block)))
+              (dissoc-in db-state [:uber-map :app-map :block])))
         _ (is (= (db-transaction-count yearling) 4))
         aamap (db-get-sorted-map yearling)
-        _ (is (= aamap {}))
+        _ (is (= aamap nil))
         _ (is (= (db-allocated yearling) 3))
         _ (is (= (count (db-release-pending yearling)) 1))
         _ (close-components yearling)])
@@ -64,18 +65,18 @@ See also [Yearling Database Options](Options#yearling-database-options).
         yearling (yearling-open yearling (File. "yearling-test.yearling"))
         _ (is (= (db-transaction-count yearling) 4))
         aamap (db-get-sorted-map yearling)
-        _ (is (= aamap {}))
+        _ (is (= aamap nil))
         _ (is (= (db-allocated yearling) 3))
         _ (is (= (count (db-release-pending yearling)) 1))
         _ (db-update
             yearling
-            (fn [db aamap]
+            (fn [db db-state]
               (println "new node id" ((:db-new-node-id db)))
               (db-process-pending db 0 1)
-              aamap))
+              db-state))
         _ (is (= (db-transaction-count yearling) 5))
         aamap (db-get-sorted-map yearling)
-        _ (is (= aamap {}))
+        _ (is (= aamap nil))
         _ (is (= (db-allocated yearling) 2))
         _ (is (= (count (db-release-pending yearling)) 0))
         _ (close-components yearling)])
