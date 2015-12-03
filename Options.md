@@ -141,6 +141,10 @@ Returns the state of the database.
 The [agent](http://clojure.github.io/clojure/clojure.core-api.html#clojure.core/agent)
 used to manage database updates.
 
+#### :db-update-vstate
+
+A volatile which holds the working state of the database during an update operation.
+
 #### :send-update-timeout
 
 The timeout value, in milliseconds, passed to 
