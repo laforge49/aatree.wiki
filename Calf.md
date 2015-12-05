@@ -3,12 +3,12 @@
 Calf is a small database written using lazy aatree structures, [[Closer]], [[Db File]] and [[Db Agent]]. On disk there are two blocks which are written alternately, which makes it a C.O.W (Copy-On-Write) database. When opened, both blocks are read and the newest valid block is used. (Each block contains a transaction count and a checksum.)
 
 Calf uses the following key vectors to organize its contents:
-- [:transaction-count] The number of times the database has been updated. Which block is written to on completion of a database update depends on whether the transaction count is odd or even.
 - [:uber-map :app-map] Location of application data.
 
 The API is quite short:
 - (aatree.calf.calf-open file block-size) Opens the database. The top-level data structure held by the database is a lazy sorted map. The updated opts map is returned.
 - (aatree.calf.calf-open this file block-size) Opens the database. The updated options map (this) is returned.
+- (aatree.core.get-transaction-count this) Returns the transaction count.
 
 See also [Calf Database Options](Options#calf-database-options).
 
