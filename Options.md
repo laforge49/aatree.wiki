@@ -179,6 +179,10 @@ The function which updates the database.
 
 The size of a block.
 
+#### :transaction-count-atom
+
+The atom which holds the transaction count.
+
 ---
 
 ### Yearling Database Options
