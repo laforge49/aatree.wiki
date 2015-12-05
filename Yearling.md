@@ -22,8 +22,8 @@ The API is a bit long, but many of the functions are the same which work with th
   1. The number of the disk block. (block-position / db-block-size)
 - (aatree.core.db-release this block-position) Adds a disk block which is no longer in use to the vector of disk blocks that are pending release. *Callable only while updating the database.*
 - (aatree.core.db-process-pending this age updates) Releases all the pending disk blocks whose release is at least as old as the age given (in milliseconds) and were the release was several updates back, as specified by the updates parameter. This function is called at the beginning of each update operation. *Callable only while updating the database.*
-- (aatree.core.db-new-node-id this) Returns a unique id. Used to identify virtual node values.
-- (aatree.core.get-time-millis) Returns the time when the current transaction started.
+- (aatree.core.db-new-node-id this) Returns a unique id. Used to identify virtual node values. Undefined outside the scope of a transaction.
+- (aatree.core.get-time-millis) Returns the time when the current transaction started. Undefined outside the scope of a transaction.
 
 See also [Yearling Database Options](Options#yearling-database-options).
 
