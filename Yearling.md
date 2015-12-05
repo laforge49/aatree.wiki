@@ -3,7 +3,6 @@
 Yearling is a database written using virtual aatree structures, [[Closer]], [[Db File]] and [[Db Agent]]. It is very similar to the [[Calf]] database, only it provides a facility for managing disk space--which those virtual data structures require. Think of Yearling as a framework ready to support things something like [B-trees](https://en.wikipedia.org/wiki/B-tree). 
 
 Yearling uses the following key vectors to organize its contents:
-- [:last-node-id] The last node value id assigned to a virtual node.
 - [:allocated] A mutable bit map of the allocated blocks.
 - [:uber-map :release-pending] A vector of vectors, where each sub-vector contains:
   1. The time (in milliseconds) when a disk block was released.
