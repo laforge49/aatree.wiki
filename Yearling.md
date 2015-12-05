@@ -3,7 +3,6 @@
 Yearling is a database written using virtual aatree structures, [[Closer]], [[Db File]] and [[Db Agent]]. It is very similar to the [[Calf]] database, only it provides a facility for managing disk space--which those virtual data structures require. Think of Yearling as a framework ready to support things something like [B-trees](https://en.wikipedia.org/wiki/B-tree). 
 
 Yearling uses the following key vectors to organize its contents:
-- [:transaction-count] The number of times the database has been updated. Which block is written to on completion of a database update depends on whether the transaction count is odd or even.
 - [:last-node-id] The last node value id assigned to a virtual node.
 - [:allocated] A mutable bit map of the allocated blocks.
 - [:uber-map :release-pending] A vector of vectors, where each sub-vector contains:
@@ -15,6 +14,7 @@ Yearling uses the following key vectors to organize its contents:
 The API is a bit long, but many of the functions are the same which work with the Calf database:
 - (aatree.yearling.yearling-open file) Opens the database. The top-level data structure held by the database is a lazy sorted map. The updated opts map is returned.
 - (aatree.yearling.yearling-open this file) Opens the database. The updated opts map (this) is returned.
+- (aatree.core.get-transaction-count this) Returns the transaction count.
 - (aatree.core.db-allocated this) Returns the number of disk blocks which are either in-use or pending release.
 - (aatree.core.db-allocate this) Allocates a disk block and returns its position within the file. *Callable only while updating the database.*
 - (aatree.core.db-release-pending this) Returns an aavector of vectors, where each sub-vector contains:
