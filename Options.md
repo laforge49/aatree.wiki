@@ -201,6 +201,10 @@ Upper limit on the size of the database file. Defaults to 100,000,000,000.
 
 The size of a block.
 
+#### :transaction-count-atom
+
+The atom which holds the transaction count.
+
 #### :db-allocated
 
 A function which returns the number of allocated blocks.
