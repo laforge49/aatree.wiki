@@ -211,7 +211,7 @@ The atom which holds the last generated node id.
 
 #### :time-millis-volatile
 
-The time when the last transaction started.
+The time when the current transaction started.
 
 #### :db-allocated
 
