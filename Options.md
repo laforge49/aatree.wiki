@@ -205,6 +205,10 @@ The size of a block.
 
 The atom which holds the transaction count.
 
+#### :last-node-id-atom
+
+The atom which holds the last generated node id.
+
 #### :db-allocated
 
 A function which returns the number of allocated blocks.
