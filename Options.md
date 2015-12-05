@@ -209,6 +209,10 @@ The atom which holds the transaction count.
 
 The atom which holds the last generated node id.
 
+#### :time-millis-volatile
+
+The time when the last transaction started.
+
 #### :db-allocated
 
 A function which returns the number of allocated blocks.
