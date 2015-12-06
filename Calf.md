@@ -32,7 +32,7 @@ See also [Calf Database Options](Options#calf-database-options).
         _ (is (= app-map nil))
         _ (db-update calf
                      (fn [db]
-                       (update-assoc-in
+                       (update-assoc-in!
                          db
                          [:app-map :fun]
                          "Clojure")))
