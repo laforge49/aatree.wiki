@@ -10,7 +10,7 @@ Db agent is a component that provides access to a database via an agent. It supp
 - (aatree.core.db-update this f) Sends the function using db-send-updater and then waits for completion. If :send-update-timeout is specified in opts, then a timeout will occur after the given number of milliseconds.
 - (aatree.core.update-get this) Returns the contents of the database. Used while updating the database in place of db-get. Should only be called in the context of an update operation.
 - (aatree.core.update-get-in this [keys]) Returns some selected content of the database. Used while updating the database in place of db-get. Should only be called in the context of an update operation.
-- (aatree.core.update-assoc-in this [keys] value) Used to add content to the database. Should only be called in the context of an update operation.
-- (aatree.core.update-dissoc-in this [keys]) Used to remove content from the database. Should only be called in the context of an update operation.
+- (aatree.core.update-assoc-in! this [keys] value) Used to add content to the database. Should only be called in the context of an update operation.
+- (aatree.core.update-dissoc-in! this [keys]) Used to remove content from the database. Should only be called in the context of an update operation.
 
 See also [Db-agent Options](Options#db-agent-options).
