@@ -15,10 +15,6 @@ The API is a bit long, but many of the functions are the same which work with th
 - (aatree.core.get-transaction-count this) Returns the transaction count.
 - (aatree.core.db-allocated this) Returns the number of disk blocks which are either in-use or pending release.
 - (aatree.core.db-allocate this) Allocates a disk block and returns its position within the file. *Callable only while updating the database.*
-- (aatree.core.db-release-pending this) Returns an aavector of vectors, where each sub-vector contains:
-  1. The time (in milliseconds) when a disk block was released.
-  1. The sequence number of the database update which released the disk block. And
-  1. The number of the disk block. (block-position / db-block-size)
 - (aatree.core.db-release this block-position) Adds a disk block which is no longer in use to the vector of disk blocks that are pending release. *Callable only while updating the database.*
 - (aatree.core.db-process-pending this age updates) Releases all the pending disk blocks whose release is at least as old as the age given (in milliseconds) and were the release was several updates back, as specified by the updates parameter. This function is called at the beginning of each update operation. *Callable only while updating the database.*
 - (aatree.core.db-new-node-id this) Returns a unique id. Used to identify virtual node values. Undefined outside the scope of a transaction.
@@ -56,7 +52,7 @@ See also [Yearling Database Options](Options#yearling-database-options).
         _ (is (= (get-transaction-count yearling) 3))
         _ (is (= block 20000))
         _ (is (= (db-allocated yearling) 3))
-        _ (is (= (count (db-release-pending yearling)) 0))
+        _ (is (= (count (db-get-in yearling [:release-pending])) 0))
         _ (db-update
             yearling
             (fn [db]
@@ -67,7 +63,7 @@ See also [Yearling Database Options](Options#yearling-database-options).
         _ (is (= (get-transaction-count yearling) 4))
         _ (is (= app-map nil))
         _ (is (= (db-allocated yearling) 3))
-        _ (is (= (count (db-release-pending yearling)) 1))
+        _ (is (= (count (db-get-in yearling [:release-pending])) 1))
         _ (close-components yearling)])
 
   (let [yearling {:db-pending-count 99
@@ -78,7 +74,7 @@ See also [Yearling Database Options](Options#yearling-database-options).
         _ (is (= (get-transaction-count yearling) 4))
         _ (is (= app-map nil))
         _ (is (= (db-allocated yearling) 3))
-        _ (is (= (count (db-release-pending yearling)) 1))
+        _ (is (= (count (db-get-in yearling [:release-pending])) 1))
         _ (db-update
             yearling
             (fn [db]
@@ -88,7 +84,7 @@ See also [Yearling Database Options](Options#yearling-database-options).
         _ (is (= (get-transaction-count yearling) 5))
         _ (is (= app-map nil))
         _ (is (= (db-allocated yearling) 2))
-        _ (is (= (count (db-release-pending yearling)) 0))
+        _ (is (= (count (db-get-in yearling [:release-pending])) 0))
         _ (close-components yearling)])
 
   (Thread/sleep 200))
