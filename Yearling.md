@@ -3,7 +3,6 @@
 Yearling is a database written using virtual aatree structures, [[Closer]], [[Db File]] and [[Db Agent]]. It is very similar to the [[Calf]] database, only it provides a facility for managing disk space--which those virtual data structures require. Think of Yearling as a framework ready to support things something like [B-trees](https://en.wikipedia.org/wiki/B-tree). 
 
 Yearling uses the following key vectors to organize its contents:
-- [:allocated] A mutable bit map of the allocated blocks.
 - [:uber-map :release-pending] A vector of vectors, where each sub-vector contains:
   1. The time (in milliseconds) when a disk block was released.
   1. The sequence number of the database update which released the disk block. (the transaction count) And
@@ -23,7 +22,8 @@ The API is a bit long, but many of the functions are the same which work with th
 - (aatree.core.db-release this block-position) Adds a disk block which is no longer in use to the vector of disk blocks that are pending release. *Callable only while updating the database.*
 - (aatree.core.db-process-pending this age updates) Releases all the pending disk blocks whose release is at least as old as the age given (in milliseconds) and were the release was several updates back, as specified by the updates parameter. This function is called at the beginning of each update operation. *Callable only while updating the database.*
 - (aatree.core.db-new-node-id this) Returns a unique id. Used to identify virtual node values. Undefined outside the scope of a transaction.
-- (aatree.core.get-time-millis) Returns the time when the current transaction started. Undefined outside the scope of a transaction.
+- (aatree.core.get-time-millis this) Returns the time when the current transaction started. Undefined outside the scope of a transaction.
+- (aatree.core.get-allocated-bit-set this) Returns a mutable BitSet for tracking allocated blocks.
 
 See also [Yearling Database Options](Options#yearling-database-options).
 
