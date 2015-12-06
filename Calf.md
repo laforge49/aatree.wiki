@@ -27,8 +27,8 @@ See also [Calf Database Options](Options#calf-database-options).
   (.delete (File. "calf-test.calf"))
 
   (let [calf (calf-open (File. "calf-test.calf") 10000)
-        db-state (db-get-state calf)
-        _ (is (= (:transaction-count db-state) 2))
+        db-state (db-get calf)
+        _ (is (= (get-transaction-count calf) 2))
         _ (is (= (get-in db-state [:uber-map :app-map]) nil))
         _ (db-update calf
                      (fn [db]
@@ -36,14 +36,14 @@ See also [Calf Database Options](Options#calf-database-options).
                          db
                          [:uber-map :app-map :fun]
                          "Clojure")))
-        db-state (db-get-state calf)
+        db-state (db-get calf)
         _ (is (= (get-in db-state [:uber-map :app-map :fun]) "Clojure"))
-        _ (is (= (:transaction-count db-state) 3))
+        _ (is (= (get-transaction-count calf) 3))
         _ (close-components calf)])
 
   (let [calf (calf-open (File. "calf-test.calf") 10000)
-        db-state (db-get-state calf)
-        _ (is (= (:transaction-count db-state) 3))
+        db-state (db-get calf)
+        _ (is (= (get-transaction-count calf) 3))
         _ (is (= (get-in db-state [:uber-map :app-map :fun]) "Clojure"))
         _ (close-components calf)]))
 ```
