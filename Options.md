@@ -213,6 +213,10 @@ The atom which holds the last generated node id.
 
 The time when the current transaction started.
 
+#### :allocated-bit-set
+
+A mutable BitSet for tracking allocated blocks.
+
 #### :db-allocated
 
 A function which returns the number of allocated blocks.
