@@ -3,11 +3,11 @@
 Yearling is a database written using virtual aatree structures, [[Closer]], [[Db File]] and [[Db Agent]]. It is very similar to the [[Calf]] database, only it provides a facility for managing disk space--which those virtual data structures require. Think of Yearling as a framework ready to support things something like [B-trees](https://en.wikipedia.org/wiki/B-tree). 
 
 Yearling uses the following key vectors to organize its contents:
-- [:uber-map :release-pending] A vector of vectors, where each sub-vector contains:
+- [:release-pending] A vector of vectors, where each sub-vector contains:
   1. The time (in milliseconds) when a disk block was released.
   1. The sequence number of the database update which released the disk block. (the transaction count) And
   1. The number of the disk block. (block-position / db-block-size)
-- [:uber-map :app-map] Location of application data.
+- [:app-map] Location of application data.
 
 The API is a bit long, but many of the functions are the same which work with the Calf database:
 - (aatree.yearling.yearling-open file) Opens the database. The top-level data structure held by the database is a lazy sorted map. The updated opts map is returned.
@@ -44,17 +44,16 @@ See also [Yearling Database Options](Options#yearling-database-options).
   (let [yearling {:max-db-size   100000
                   :db-block-size 10000}
         yearling (yearling-open yearling (File. "yearling-test.yearling"))
-        db-state (db-get yearling)
+        app-map (db-get-in yearling [:app-map])
         _ (is (= (get-transaction-count yearling) 2))
-        _ (is (= (get-in db-state [:uber-map :app-map]) nil))
+        _ (is (= app-map nil))
         _ (is (= (db-allocated yearling) 2))
         _ (db-update
             yearling
             (fn [db]
-              (update-assoc-in db [:uber-map :app-map :block] (db-allocate db))))
-        db-state (db-get yearling)
+              (update-assoc-in! db [:app-map :block] (db-allocate db))))
+        block (db-get-in yearling [:app-map :block])
         _ (is (= (get-transaction-count yearling) 3))
-        block (get-in db-state [:uber-map :app-map :block])
         _ (is (= block 20000))
         _ (is (= (db-allocated yearling) 3))
         _ (is (= (count (db-release-pending yearling)) 0))
@@ -63,10 +62,10 @@ See also [Yearling Database Options](Options#yearling-database-options).
             (fn [db]
               (println "new node id" (db-new-node-id db))
               (db-release db block)
-              (update-dissoc-in db [:uber-map :app-map :block])))
-        db-state (db-get yearling)
+              (update-dissoc-in! db [:app-map :block])))
+        app-map (db-get-in yearling [:app-map])
         _ (is (= (get-transaction-count yearling) 4))
-        _ (is (= (get-in db-state [:uber-map :app-map]) nil))
+        _ (is (= app-map nil))
         _ (is (= (db-allocated yearling) 3))
         _ (is (= (count (db-release-pending yearling)) 1))
         _ (close-components yearling)])
@@ -75,9 +74,9 @@ See also [Yearling Database Options](Options#yearling-database-options).
                   :max-db-size      100000
                   :db-block-size    10000}
         yearling (yearling-open yearling (File. "yearling-test.yearling"))
-        db-state (db-get yearling)
+        app-map (db-get-in yearling [:app-map])
         _ (is (= (get-transaction-count yearling) 4))
-        _ (is (= (get-in db-state [:uber-map :app-map]) nil))
+        _ (is (= app-map nil))
         _ (is (= (db-allocated yearling) 3))
         _ (is (= (count (db-release-pending yearling)) 1))
         _ (db-update
@@ -85,9 +84,9 @@ See also [Yearling Database Options](Options#yearling-database-options).
             (fn [db]
               (println "new node id" (db-new-node-id db))
               (db-process-pending db 0 1)))
-        db-state (db-get yearling)
+        app-map (db-get-in yearling [:app-map])
         _ (is (= (get-transaction-count yearling) 5))
-        _ (is (= (get-in db-state [:uber-map :app-map]) nil))
+        _ (is (= app-map nil))
         _ (is (= (db-allocated yearling) 2))
         _ (is (= (count (db-release-pending yearling)) 0))
         _ (close-components yearling)])
