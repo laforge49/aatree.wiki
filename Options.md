@@ -180,10 +180,13 @@ Creates the db agent.
 
 Returns the state of the database.
 
-#### :db-agent
+#### :db-state-atom
 
-The [agent](http://clojure.github.io/clojure/clojure.core-api.html#clojure.core/agent)
-used to manage database updates.
+The atom used to manage database state.
+
+#### :db-chan
+
+The asynchronous channel used to send requests to the database.
 
 #### :db-update-vstate
 
