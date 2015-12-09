@@ -1,6 +1,6 @@
 [[API]]
 
-Calf is a small database written using lazy aatree structures, [[Closer]], [[Db File]] and [[Db Agent]]. On disk there are two blocks which are written alternately, which makes it a C.O.W (Copy-On-Write) database. When opened, both blocks are read and the newest valid block is used. (Each block contains a transaction count and a checksum.)
+Calf is a small database written using lazy aatree structures, [[Closer]], [[Db File]] and either [[Db Chan]] or [[Db Agent]]. On disk there are two blocks which are written alternately, which makes it a C.O.W (Copy-On-Write) database. When opened, both blocks are read and the newest valid block is used. (Each block contains a transaction count and a checksum.)
 
 Calf uses the following key vectors to organize its contents:
 - [:app-map] Location of application data.
