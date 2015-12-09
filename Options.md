@@ -168,9 +168,9 @@ A function which sends an update function and then waits for completion.
 
 ---
 
-### Db-agent Options
+### Db-chan Options
 
-These are the options defined by the [[Db Agent]] component:
+These are the options defined by the [[Db Chan]] component:
 
 #### :create-db-chan
 
