@@ -180,7 +180,7 @@ Creates the db agent.
 
 Returns the state of the database.
 
-#### :db-chan
+#### :db-agent
 
 The [agent](http://clojure.github.io/clojure/clojure.core-api.html#clojure.core/agent)
 used to manage database updates.
