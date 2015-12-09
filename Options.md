@@ -197,9 +197,10 @@ when waiting for the completion of a database update. But if no timeout value is
 [await](http://clojure.github.io/clojure/clojure.core-api.html#clojure.core/await)
 is used instead.
 
-#### :db-agent-options
+#### :db-buf-or-n
 
-A vector of options to be used when creating the db agent. If not present, an empty vector is used.
+An optional specification of the asynchronous channel buffer.
+See https://clojuredocs.org/clojure.core.async/chan
 
 #### :db-send
 
