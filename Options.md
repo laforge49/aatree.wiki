@@ -7,6 +7,7 @@ The options map is used for deserializing EDN data, configuring AATree structure
 * [Closer Options](#closer-options)
 * [Db-file Options](#db-file-options)
 * [Db-agent Options](#db-agent-options)
+* [Db-chan Options](#db-chan-options)
 * [Calf Database Options](#calf-database-options)
 * [Yearling Database Options](#yearling-database-options)
 
@@ -137,6 +138,49 @@ Creates the db agent.
 Returns the state of the database.
 
 #### :db-agent
+
+The [agent](http://clojure.github.io/clojure/clojure.core-api.html#clojure.core/agent)
+used to manage database updates.
+
+#### :db-update-vstate
+
+A volatile which holds the working state of the database during an update operation.
+
+#### :send-update-timeout
+
+The timeout value, in milliseconds, passed to 
+[await-for](http://clojure.github.io/clojure/clojure.core-api.html#clojure.core/await-for)
+when waiting for the completion of a database update. But if no timeout value is given, then
+[await](http://clojure.github.io/clojure/clojure.core-api.html#clojure.core/await)
+is used instead.
+
+#### :db-agent-options
+
+A vector of options to be used when creating the db agent. If not present, an empty vector is used.
+
+#### :db-send
+
+A function to send an update function to the database actor.
+
+#### :db-update
+
+A function which sends an update function and then waits for completion.
+
+---
+
+### Db-agent Options
+
+These are the options defined by the [[Db Agent]] component:
+
+#### :create-db-chan
+
+Creates the db agent.
+
+#### :db-get-state
+
+Returns the state of the database.
+
+#### :db-chan
 
 The [agent](http://clojure.github.io/clojure/clojure.core-api.html#clojure.core/agent)
 used to manage database updates.
