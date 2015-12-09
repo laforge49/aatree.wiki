@@ -14,3 +14,34 @@ Db chan is a component that provides access to a database via an asynchronous ch
 - (aatree.core.update-dissoc-in! this [keys]) Used to remove content from the database. Should only be called in the context of an update operation.
 
 See also [Db-chan Options](Options#db-chan-options).
+
+#### [Db-chan Test](https://github.com/laforge49/aatree/blob/master/test/aatree/db_chan_test.clj)
+```
+(ns aatree.db-chan-test
+  (:require [clojure.test :refer :all]
+            [aatree.core :refer :all]
+            [aatree.db-chan-trait :refer :all]
+            [aatree.closer-trait :refer :all]))
+
+(set! *warn-on-reflection* true)
+
+(deftest chan-trait
+  (try
+    (println "#######################")
+    (let [db (-> {:db-updater
+                  (fn [this app-updater]
+                    (app-updater this))}
+                 (db-chan)
+                 (create-db-chan {}))]
+      (db-send db (fn [_] (println ":-)")))
+      (db-send db (fn [_] (println ":D")))
+      (println (db-update db (fn [_] (println ";-}"))))
+      (let [db (assoc db :send-update-timeout 300)]
+        (println (db-update db (fn [_] (Thread/sleep 1000))))
+        (println (db-update db (fn [_] (Thread/sleep 1000))))
+        (println (db-update db (fn [_] (throw (Exception. "fun")))))
+        (Thread/sleep 200)
+        (close-components db)))
+    (finally
+      (println "done"))))
+```
