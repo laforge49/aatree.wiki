@@ -2,7 +2,7 @@
 
 Db agent is a component that provides access to a database via an agent. It supports the following API:
 
-- (aatree.db-agent-trait this) Returns an updated options map (this), which supports the rest of the API.
+- (aatree.db-agent-trait db-agent this) Returns an updated options map (this), which supports the rest of the API.
 - (aatree.core.create-db-chan this initial-state) Creates and initializes the db agent.
 - (aatree.core.db-get this) Returns the committed contents of the database. Used for queries.
 - (aatree.core.db-get-in this [keys]) Uses get-in to return some selected content of the committed state of the database. Used for queries.
