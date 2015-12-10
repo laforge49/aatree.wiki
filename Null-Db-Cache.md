@@ -5,6 +5,7 @@ The null db cache trait serves in place of a block cache, converting block numbe
 (aatree.null-db-cache-trait.null-db-cache this)
 (aatree.core.block-read this block-nbr byte-buffer)
 (aatree.core.block-write this block-nbr byte-buffer)
+(aatree.core.block-clear this)
 ```
 
 
