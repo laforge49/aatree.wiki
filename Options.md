@@ -128,6 +128,20 @@ A function which forces write completion.
 
 ### Null Db Cache Options
 
+These are the options defined by the [[Null Db Cache]] component:
+
+#### :block-read
+
+A function that reads a block.
+
+#### :block-write
+
+A function that writes a block.
+
+#### :block-clear
+
+A function that does nothing. (Called when a block is no longer in use.)
+
 ---
 
 ### Db-agent Options
