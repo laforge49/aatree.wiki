@@ -8,6 +8,7 @@ Calf uses the following key vectors to organize its contents:
 The API is quite short:
 - (aatree.calf.calf-open file block-size) Opens the database. The top-level data structure held by the database is a lazy sorted map. The updated opts map is returned.
 - (aatree.calf.calf-open this file block-size) Opens the database. The updated options map (this) is returned.
+- (aatree.core.db-block-size this) Returns the block size.
 - (aatree.core.get-transaction-count this) Returns the transaction count.
 
 See also [Calf Database Options](Options#calf-database-options).
