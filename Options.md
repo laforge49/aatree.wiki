@@ -84,7 +84,7 @@ A function which converts a node into a reference to a disk block.
 
 ### Closer Options
 
-These are the options defined by the [[Closer]] component:
+These are the options defined by the [[Closer]] trait:
 
 #### :closer-fsa
 
@@ -94,7 +94,7 @@ An atom holding a list of close functions.
 
 ### Db-file Options
 
-These are the options defined by the [[Db File]] component:
+These are the options defined by the [[Db File]] trait:
 
 #### :db-file-channel
 
@@ -128,7 +128,7 @@ A function which forces write completion.
 
 ### Null Db Cache Options
 
-These are the options defined by the [[Null Db Cache]] component:
+These are the options defined by the [[Null Db Cache]] trait:
 
 #### :block-read
 
@@ -146,7 +146,7 @@ A function that does nothing. (Called when a block is no longer in use.)
 
 ### Db-agent Options
 
-These are the options defined by the [[Db Agent]] component:
+These are the options defined by the [[Db Agent]] trait:
 
 #### :create-db-chan
 
@@ -189,7 +189,7 @@ A function which sends an update function and then waits for completion.
 
 ### Db-chan Options
 
-These are the options defined by the [[Db Chan]] component:
+These are the options defined by the [[Db Chan]] trait:
 
 #### :create-db-chan
 
