@@ -13,6 +13,7 @@ The API is a bit long, but many of the functions are the same which work with th
 - (aatree.yearling.yearling-open file) Opens the database. The top-level data structure held by the database is a lazy sorted map. The updated opts map is returned.
 - (aatree.yearling.yearling-open this file) Opens the database. The updated opts map (this) is returned.
 - (aatree.core.db-block-size this) Returns the block size.
+- (aatree.core.check-buffer-size this byte-buffer) Throws an exception if (.limit byte-buffer) exceeds (db-block-size this)
 - (aatree.core.get-transaction-count this) Returns the transaction count.
 - (aatree.core.db-allocated this) Returns the number of disk blocks which are either in-use or pending release.
 - (aatree.core.db-allocate this) Allocates a disk block and returns the block number. *Callable only while updating the database.*
