@@ -10,9 +10,8 @@
 
 * [[Closer]]
 * [[Db File]]
-* [[Null Db Cache]]
-* [[Db Agent]]
-* [[Db Chan]]
+* [[Null Db Cache]], [[LRU Db Cache]]
+* [[Db Agent]], [[Db Chan]]
 
 ### Databases
 
