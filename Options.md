@@ -144,7 +144,7 @@ These are the options defined by the [[LRU Db Cache]] trait:
 
 #### :block-read
 
-A function that reads a block.
+A function that returns a byte-buffer held in cache or otherwise reads the block from disk.
 
 #### :block-cache-atom
 
@@ -156,11 +156,11 @@ Used to configure the lru cache. Default value is 32.
 
 #### :block-write
 
-A function that writes a block.
+A function that writes a block and adds the byte-buffer holding it to the lru cache.
 
 #### :block-clear
 
-A function that does nothing. (Called when a block is no longer in use.)
+A function that removes a block from the lru cache.
 
 ---
 
