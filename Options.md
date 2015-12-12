@@ -7,6 +7,7 @@ The options map is used for deserializing EDN data, configuring AATree structure
 * [Closer Options](#closer-options)
 * [Db-file Options](#db-file-options)
 * [Null Db Cache Options](#null-db-cache-options)
+* [LRU Db Cache Options](#lru-db-cache-options)
 * [Db-agent Options](#db-agent-options)
 * [Db-chan Options](#db-chan-options)
 * [Calf Database Options](#calf-database-options)
@@ -133,6 +134,25 @@ These are the options defined by the [[Null Db Cache]] trait:
 #### :block-read
 
 A function that reads a block.
+
+
+---
+
+### LRU Db Cache Options
+
+These are the options defined by the [[LRU Db Cache]] trait:
+
+#### :block-read
+
+A function that reads a block.
+
+#### :block-cache-atom
+
+An atom holding the lru cache.
+
+#### :threshold
+
+Used to configure the lru cache. Default value is 32.
 
 #### :block-write
 
